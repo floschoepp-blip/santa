@@ -203,7 +203,7 @@ input{width:100%;max-width:280px;padding:10px 12px;border-radius:12px;border:0;f
 <path d="M146 118 Q158 112 164 100" fill="none" stroke="#ffd54a" stroke-width="2" stroke-linecap="round"/>
 <path d="M164 100 l1.8 -4.6 l1.8 4.6 l4.6 1.8 l-4.6 1.8 l-1.8 4.6 l-1.8 -4.6 l-4.6 -1.8z" fill="url(#lg)"/>
 </svg>
-<div class="lt"><small>SANTA</small><h1><span class="logo">Bling Bling</span></h1><div class="tag">Die wilde Bescherung</div><div class="sub">v1.43 · <span id="ncity">12</span> Städte · bring alle Geschenke zu den Kindern!</div></div></div>
+<div class="lt"><small>SANTA</small><h1><span class="logo">Bling Bling</span></h1><div class="tag">Die wilde Bescherung</div><div class="sub">v1.44 · <span id="ncity">12</span> Städte · bring alle Geschenke zu den Kindern!</div></div></div>
   <div class="cols">
    <section class="sec secmap"><h3><i>1</i> Wohin geht's?</h3>
      <button class="advstrip" id="advBtn" type="button"><div class="adays" id="adays"></div><span id="advtxt"></span></button>
@@ -2475,6 +2475,256 @@ ANI2.frog=(tm,mv,v,fl,ph)=>{
 
 {const _c=ANI2.crab;ANI2.crab=(tm,mv,v,fl,ph)=>{ctx.save();ctx.scale(1.7,1.7);_c(tm,mv,v,fl,ph);ctx.restore();};}
 
+/* ===== art_world3.js: Tokio, Peking, Dubai, Ägypten, Namibia, Antarktis – Häuser, Bäume, Wahrzeichen, Tiere ===== */
+PAL.tokyo={walls:['#f1e6d0','#e6d8bc','#ddd0b4','#efe2cf','#e9dcc6'],roofs:['#3a4452','#2f3a48','#46505e'],roofK:'gable',door:'#6a3a22',frame:'#fff',shut:['#c23a2a','#2a5a7a','#e8e0d0'],box:true,zr:[26,38],wr:[38,60],hr:[30,42],gap:15};
+PAL.peking={walls:['#b5302a','#a62a24','#c23d30','#9a2a22'],roofs:['#d9a82a','#2f7a5a','#c8962a'],roofK:'gable',door:'#5a140e',frame:'#e8c050',shut:['#e8c050','#2f7a5a'],box:true,zr:[26,38],wr:[40,62],hr:[30,42],gap:15};
+PAL.dubai={walls:['#f4ead6','#efe0c0','#e3ebf0','#e8d8b8','#d9c8a4'],roofs:['#cdbd9e','#b8a888'],roofK:'flat',door:'#8a6a2a',frame:'#fff',band:true,sandy:true,zr:[28,44],wr:[44,70],hr:[30,44],gap:16};
+PAL.egypt={walls:['#e6cf9f','#d9bd88','#ecd9ae','#cfb07a'],roofs:['#c9ab72','#b89a62'],roofK:'flat',door:'#3a6a8a',frame:'#f4efe3',shut:['#2a6f97','#2a9d8f','#b5412e'],box:true,sandy:true,zr:[24,34],wr:[42,66],hr:[30,40],gap:16};
+PAL.namibia={walls:['#d9b48a','#c9996a','#e8c9a0','#bf8f60'],roofs:['#a8823a','#8f6e2e','#b89850'],roofK:'gable',door:'#5a3a22',frame:'#f4e8d0',shut:['#5a3a22','#2f6a4a'],box:true,sandy:true,zr:[24,34],wr:[40,62],hr:[30,40],gap:17};
+PAL.antarkt={walls:['#e8662a','#d8481e','#2a6fb8','#e8b02a','#c93a3a'],roofs:['#f4f8fc','#e4eef6'],roofK:'flat',door:'#2a2f3a',frame:'#fff',zr:[24,32],wr:[40,58],hr:[26,34],gap:16};
+
+/* ---- Bäume ---- */
+TREEX.sakura=(g,r,v)=>{
+ g.strokeStyle='#5a3a28';g.lineCap='round';g.lineWidth=r*.34;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(r*.3,-r*1.2,-r*.1,-r*2);g.stroke();
+ g.lineWidth=r*.16;g.beginPath();g.moveTo(0,-r*1.3);g.lineTo(-r*.9,-r*2.1);g.moveTo(r*.1,-r*1.5);g.lineTo(r*.9,-r*2.2);g.stroke();
+ for(const [x,y,s,c] of [[-1,-2.3,.95,'#f6a9c4'],[1,-2.4,.95,'#f9bcd0'],[0,-2.9,1.1,'#f4a0bd'],[-.5,-2,.8,'#fbc8da'],[.6,-1.9,.8,'#f6a9c4']]){gcirc(g,x*r,y*r,r*.9*s,c);gcirc(g,x*r-2,y*r-2,r*.55*s,'#fde0ea');}
+ g.fillStyle='#fff';for(let i=0;i<5;i++)gcirc(g,(i-2)*r*.55,r*.12,1.3,'#f9bcd0');
+};
+TREEX.bamboo=(g,r,v)=>{
+ for(let i=0;i<5;i++){const x=(i-2)*r*.38,H=r*(2.6+(i*37%5)*.3),lean=(i-2)*.12;g.strokeStyle=i%2?'#6aa84a':'#7cbc58';g.lineCap='round';g.lineWidth=r*.2;g.beginPath();g.moveTo(x,0);g.lineTo(x+lean*H,-H);g.stroke();
+  g.strokeStyle='rgba(40,80,30,.6)';g.lineWidth=1;for(let k=1;k<5;k++){const t=k/5;g.beginPath();g.moveTo(x+lean*H*t-r*.1,-H*t);g.lineTo(x+lean*H*t+r*.1,-H*t);g.stroke();}
+  g.fillStyle='#4f9a3a';for(let k=0;k<4;k++){const t=.55+k*.12;g.beginPath();g.ellipse(x+lean*H*t+(k%2?r*.4:-r*.4),-H*t,r*.45,r*.12,k%2?-.5:.5,0,6.283);g.fill();}}
+};
+TREEX.deadtree=(g,r,v)=>{
+ g.strokeStyle='#2a2420';g.lineCap='round';g.lineWidth=r*.3;g.beginPath();g.moveTo(0,0);g.lineTo(r*.1,-r*1.6);g.stroke();
+ g.lineWidth=r*.14;for(const [x,y,x2,y2] of [[.1,-1.2,-.9,-2.1],[.1,-1.4,.9,-2.3],[-.3,-1.7,-.5,-2.7],[.4,-1.8,.6,-2.8]]){g.beginPath();g.moveTo(x*r,y*r);g.lineTo(x2*r,y2*r);g.stroke();}
+};
+TREEX.quiver=(g,r,v)=>{
+ g.fillStyle='#b89a70';g.beginPath();g.moveTo(-r*.5,0);g.lineTo(-r*.3,-r*1.9);g.lineTo(r*.3,-r*1.9);g.lineTo(r*.5,0);g.closePath();g.fill();
+ g.strokeStyle='rgba(90,60,30,.5)';g.lineWidth=1;for(let i=0;i<5;i++){g.beginPath();g.moveTo(-r*.3+i*r*.15,-2);g.lineTo(-r*.2+i*r*.1,-r*1.8);g.stroke();}
+ g.strokeStyle='#a8b090';g.lineWidth=r*.12;g.lineCap='round';for(const [x,y] of [[-1.2,-2.9],[-.6,-3.3],[0,-3.5],[.6,-3.3],[1.2,-2.9]]){g.beginPath();g.moveTo(0,-r*1.9);g.lineTo(x*r*.5,-r*1.9+y*r*.2);g.lineTo(x*r,y*r);g.stroke();gcirc(g,x*r,y*r,r*.32,'#8fa078');}
+};
+
+/* ---- Wahrzeichen ---- */
+LM.tokyotower=(g,b)=>{ // Tokyo Tower
+ const cx=b.x+b.w/2,cy=b.y+b.h/2;gell(g,cx+18,cy+5,36,7,'rgba(30,50,90,.22)');
+ const L=PR(cx-22,cy,0),R=PR(cx+22,cy,0),Lm=PR(cx-9,cy,78),Rm=PR(cx+9,cy,78),Lt=PR(cx-3,cy,190),Rt=PR(cx+3,cy,190);
+ poly(g,[L,Lm,Rm,R],'#e8501c');poly(g,[Lm,Lt,Rt,Rm],'#f6f6f6');
+ g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1.1;
+ for(let k=0;k<4;k++){const t0=k/4,t1=(k+1)/4,a=[L[0]+(Lm[0]-L[0])*t0,L[1]+(Lm[1]-L[1])*t0],c=[R[0]+(Rm[0]-R[0])*t1,R[1]+(Rm[1]-R[1])*t1],a2=[R[0]+(Rm[0]-R[0])*t0,R[1]+(Rm[1]-R[1])*t0],c2=[L[0]+(Lm[0]-L[0])*t1,L[1]+(Lm[1]-L[1])*t1];line(g,a,c);line(g,a2,c2);}
+ g.strokeStyle='#e8501c';for(let k=0;k<4;k++){const t0=k/4,t1=(k+1)/4,a=[Lm[0]+(Lt[0]-Lm[0])*t0,Lm[1]+(Lt[1]-Lm[1])*t0],c=[Rm[0]+(Rt[0]-Rm[0])*t1,Rm[1]+(Rt[1]-Rm[1])*t1],a2=[Rm[0]+(Rt[0]-Rm[0])*t0,Rm[1]+(Rt[1]-Rm[1])*t0],c2=[Lm[0]+(Lt[0]-Lm[0])*t1,Lm[1]+(Lt[1]-Lm[1])*t1];line(g,a,c);line(g,a2,c2);}
+ for(const z of[60,120]){const p=PR(cx,cy,z),wd=z===60?24:11;g.fillStyle='#e8501c';g.fillRect(p[0]-wd/2-3,p[1]-6,wd+6,7);g.fillStyle='#fff';g.fillRect(p[0]-wd/2-3,p[1]-3,wd+6,2);}
+ const ap=PR(cx,cy,230),tp=PR(cx,cy,190);line(g,tp,ap,'#e8501c',2.2);line(g,tp,ap,'#fff',.8);gcirc(g,ap[0],ap[1],2,'#ff3b3b');
+};
+LM.pagoda=(g,b)=>{ // Pagode mit 5 Dächern
+ const{x,y,w,h}=b,cx=x+w/2,cy=y+h/2,wc=b.wall||'#c0392b',rc=b.roof||'#3a4452';gell(g,cx+12,cy+h*.45,w*.6,8,'rgba(30,50,90,.2)');
+ let z=0;for(let i=0;i<5;i++){const s=1-i*.13,ww=w*.5*s,hh=h*.5*s;boxWalls(g,cx-ww/2,cy-hh/2,ww,hh,z,z+14,wc);
+  const a=PR(cx-ww/2-9,cy+hh/2+5,z+14),c=PR(cx+ww/2+9,cy+hh/2+5,z+14),t2=PR(cx+ww/2-3,cy-hh/2,z+25),t1=PR(cx-ww/2+3,cy-hh/2,z+25);
+  poly(g,[a,c,t2,t1],rc,'rgba(0,0,0,.35)');gcirc(g,a[0]-1,a[1]-1,1.6,'#e8c050');gcirc(g,c[0]+1,c[1]-1,1.6,'#e8c050');
+  const d=PR(cx,cy+hh/2,z+6);g.fillStyle='#ffd54a';g.fillRect(d[0]-2,d[1]-3,4,6);z+=22;}
+ const t=PR(cx,cy,z+6),t0=PR(cx,cy,z-4);line(g,t0,t,'#e8c050',2);gcirc(g,t[0],t[1],2,'#e8c050');
+};
+LM.torii=(g,b)=>{ // rotes Torii-Tor
+ const{x,y,w,h}=b,cx=x+w/2,by=y+h;gell(g,cx+4,by+2,w*.5,4,'rgba(60,30,30,.25)');
+ const p1=PR(x+6,by,0),q1=PR(x+6,by,50),p2=PR(x+w-6,by,0),q2=PR(x+w-6,by,50);
+ g.strokeStyle='#d62828';g.lineCap='round';g.lineWidth=6;line(g,p1,q1,'#d62828',6);line(g,p2,q2,'#d62828',6);
+ const a=PR(x-6,by,54),c=PR(x+w+6,by,54),a2=PR(x+2,by,46),c2=PR(x+w-2,by,46);
+ poly(g,[a,c,[c[0]-3,c[1]+7],[a[0]+3,a[1]+7]],'#1f1f24');line(g,[a2[0],a2[1]+1],[c2[0],c2[1]+1],'#d62828',4);
+};
+LM.fuji=(g,b)=>{ // Fuji im Hintergrund
+ const{x,y,w,h}=b,by=y+h,cx=x+w/2,top=PR(cx,by,120);gell(g,cx+8,by+2,w*.52,h*.15,'rgba(30,40,80,.25)');
+ const a=PR(x,by,0),c=PR(x+w,by,0);const gr=g.createLinearGradient(0,top[1],0,a[1]);gr.addColorStop(0,'#7a8fb8');gr.addColorStop(1,'#4a5f8a');
+ g.fillStyle=gr;g.beginPath();g.moveTo(a[0],a[1]);g.quadraticCurveTo(a[0]+w*.25,top[1]+40,top[0]-w*.06,top[1]);g.lineTo(top[0]+w*.06,top[1]);g.quadraticCurveTo(c[0]-w*.25,top[1]+40,c[0],c[1]);g.closePath();g.fill();
+ g.fillStyle='#f6f9ff';g.beginPath();g.moveTo(top[0]-w*.06,top[1]);g.lineTo(top[0]+w*.06,top[1]);g.quadraticCurveTo(top[0]+w*.16,top[1]+14,top[0]+w*.2,top[1]+30);g.lineTo(top[0]+w*.1,top[1]+22);g.lineTo(top[0],top[1]+34);g.lineTo(top[0]-w*.1,top[1]+22);g.lineTo(top[0]-w*.2,top[1]+30);g.quadraticCurveTo(top[0]-w*.16,top[1]+14,top[0]-w*.06,top[1]);g.fill();
+};
+LM.gwall=(g,b)=>{ // Chinesische Mauer
+ const{x,y,w,h}=b,z=b.z||38,col='#a8927a';gell(g,x+w/2+8,y+h+3,w/2,5,'rgba(30,30,30,.22)');
+ boxWalls(g,x,y,w,h,0,z,col,'#bfae98');
+ g.strokeStyle='rgba(60,40,30,.4)';g.lineWidth=.8;for(let i=0;i<Math.floor(w/14);i++){const p=PR(x+i*14,y+h,0),q=PR(x+i*14,y+h,z);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();}
+ for(let i=0;i<Math.floor(w/9);i++){const p=PR(x+i*9+1,y+h,z);g.fillStyle='#8f7b64';g.fillRect(p[0],p[1]-4,5,4);}
+ const nt=Math.max(2,Math.floor(w/220)+1);
+ for(let i=0;i<nt;i++){const tx=x+(nt===1?w/2:i*(w-40)/(nt-1))+(i?0:0),tw=40;boxWalls(g,tx,y-4,tw,h+8,0,z+26,'#9a8670','#b6a48c');
+  const d=PR(tx+tw/2,y+h+4,z+8);g.fillStyle='#3a2a1e';g.fillRect(d[0]-4,d[1],8,12);
+  const r0=PR(tx-4,y+h+6,z+26),r1=PR(tx+tw+4,y+h+6,z+26),r2=PR(tx+tw,y-4,z+36),r3=PR(tx,y-4,z+36);poly(g,[r0,r1,r2,r3],'#5a6f5a','rgba(0,0,0,.3)');}
+};
+LM.tiantan=(g,b)=>{ // Himmelstempel
+ const{x,y,w,h}=b,cx=x+w/2,cy=y+h/2;gell(g,cx+10,cy+h*.4,w*.55,12,'rgba(30,40,70,.22)');
+ for(let i=0;i<3;i++){const p=PR(cx,cy+h*.2,i*8),rx=w*(.5-i*.06);g.fillStyle=i%2?'#f2f0e8':'#e6e2d6';g.beginPath();g.ellipse(p[0],p[1],rx,rx*.36,0,0,6.283);g.fill();g.strokeStyle='rgba(120,110,90,.5)';g.lineWidth=.8;g.stroke();}
+ const bw=w*.26;boxWalls(g,cx-bw/2,cy-bw/2,bw,bw,24,40,'#c0392b');
+ for(let i=0;i<3;i++){const z=38+i*20,p=PR(cx,cy,z),rx=w*(.34-i*.07);g.fillStyle='#2a6fb8';g.beginPath();g.ellipse(p[0],p[1],rx,rx*.34,0,0,6.283);g.fill();
+  g.fillStyle=i%2?'#3a82cc':'#215c9a';g.beginPath();g.moveTo(p[0]-rx,p[1]);g.quadraticCurveTo(p[0],p[1]-rx*.9,p[0]+rx,p[1]);g.quadraticCurveTo(p[0],p[1]+rx*.5,p[0]-rx,p[1]);g.fill();g.strokeStyle='#e8c050';g.lineWidth=1.2;g.beginPath();g.ellipse(p[0],p[1],rx,rx*.34,0,0,6.283);g.stroke();}
+ const t=PR(cx,cy,104);gcirc(g,t[0],t[1]-8,3.4,'#e8c050');line(g,[t[0],t[1]],[t[0],t[1]-8],'#e8c050',2);
+};
+LM.cgate=(g,b)=>{ // Tor der Verbotenen Stadt
+ const{x,y,w,h}=b;gell(g,x+w/2+8,y+h+3,w/2,5,'rgba(60,20,10,.25)');
+ boxWalls(g,x,y,w,h,0,34,'#b5302a','#a02a24');
+ g.fillStyle='#e8d8a8';const a=PR(x,y+h,0),c=PR(x+w,y+h,0),a2=PR(x,y+h,6),c2=PR(x+w,y+h,6);g.fillRect(a[0],a2[1],c[0]-a[0],a[1]-a2[1]);
+ for(let i=0;i<3;i++){const dx=x+w*(.22+i*.28),p=PR(dx,y+h,0),q=PR(dx,y+h,22);g.fillStyle='#2a1612';g.beginPath();g.moveTo(p[0]-8,p[1]);g.lineTo(p[0]-8,q[1]+6);g.quadraticCurveTo(p[0],q[1]-6,p[0]+8,q[1]+6);g.lineTo(p[0]+8,p[1]);g.fill();}
+ for(let k=0;k<2;k++){const z=34+k*20,ins=k*w*.12,r0=PR(x-8+ins,y+h+8,z),r1=PR(x+w+8-ins,y+h+8,z),r2=PR(x+w-ins,y,z+12),r3=PR(x+ins,y,z+12);
+  if(k)boxWalls(g,x+w*.12,y+h*.1,w*.76,h*.8,z-6,z,'#b5302a');poly(g,[r0,r1,r2,r3],'#e8b830','#8a6a10');
+  g.strokeStyle='#c89a20';g.lineWidth=.8;for(let i=1;i<10;i++){const t=i/10;line(g,[r0[0]+(r1[0]-r0[0])*t,r0[1]+(r1[1]-r0[1])*t],[r3[0]+(r2[0]-r3[0])*t,r3[1]+(r2[1]-r3[1])*t]);}
+  gcirc(g,r0[0],r0[1]-1,2,'#e8b830');gcirc(g,r1[0],r1[1]-1,2,'#e8b830');}
+};
+LM.burj=(g,b)=>{ // Burj Khalifa
+ const cx=b.x+b.w/2,cy=b.y+b.h/2;gell(g,cx+16,cy+5,38,7,'rgba(30,50,90,.22)');
+ const tiers=[[0,26,24],[24,18,16],[48,12,10],[70,8,6]];
+ let prev=null;const base=PR(cx,cy,0);
+ const seg=[[PR(cx-14,cy,0),PR(cx+14,cy,0),PR(cx-10,cy,60),PR(cx+10,cy,60)],[PR(cx-10,cy,60),PR(cx+10,cy,60),PR(cx-6,cy,105),PR(cx+6,cy,105)],[PR(cx-6,cy,105),PR(cx+6,cy,105),PR(cx-3.5,cy,150),PR(cx+3.5,cy,150)]];
+ const cols=['#9bb8d0','#b4cde0','#d2e3f0'];
+ seg.forEach((s,i)=>{poly(g,[s[0],s[2],s[3],s[1]],cols[i]);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=.8;for(let k=1;k<4;k++){const t=k/4;line(g,[s[0][0]+(s[2][0]-s[0][0])*t,s[0][1]+(s[2][1]-s[0][1])*t],[s[1][0]+(s[3][0]-s[1][0])*t,s[1][1]+(s[3][1]-s[1][1])*t]);}
+  g.fillStyle='rgba(70,100,140,.35)';g.beginPath();g.moveTo(cx+s[1][0]-cx,s[1][1]);g.lineTo(s[3][0],s[3][1]);g.lineTo((s[3][0]+s[2][0])/2,s[3][1]);g.lineTo((s[1][0]+s[0][0])/2,s[1][1]);g.fill();});
+ const top=PR(cx,cy,150),ap=PR(cx,cy,210);line(g,top,ap,'#cfd8e2',2);gcirc(g,ap[0],ap[1],1.8,'#ff3b3b');
+};
+LM.burjarab=(g,b)=>{ // Burj Al Arab (Segel)
+ const{x,y,w,h}=b,cx=x+w/2,cy=y+h/2;gell(g,cx+10,cy+h*.45,w*.55,9,'rgba(30,60,90,.24)');
+ const bs=PR(cx,cy,0);g.fillStyle='#e8e2d2';g.beginPath();g.ellipse(bs[0],bs[1],w*.5,w*.14,0,0,6.283);g.fill();
+ const a=PR(cx-w*.14,cy,0),top=PR(cx-w*.12,cy,150),c=PR(cx+w*.2,cy,0);
+ const sg=g.createLinearGradient(a[0],0,c[0],0);sg.addColorStop(0,'#ffffff');sg.addColorStop(1,'#cfdcec');
+ g.fillStyle=sg;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(top[0],top[1]);g.quadraticCurveTo(c[0]+w*.22,(top[1]+c[1])/2,c[0],c[1]);g.closePath();g.fill();
+ g.strokeStyle='rgba(80,110,150,.5)';g.lineWidth=.8;for(let k=1;k<6;k++){const t=k/6;g.beginPath();g.moveTo(a[0]+(top[0]-a[0])*t*.2,a[1]+(top[1]-a[1])*t);g.quadraticCurveTo(c[0]+w*.2*t,a[1]+(top[1]-a[1])*t*.6,c[0]-w*.0+(top[0]-c[0])*t*.9,a[1]+(c[1]-a[1])*t*.0);g.stroke();}
+ g.fillStyle='#1f9ad6';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(top[0],top[1]);g.lineTo(top[0]+3,top[1]+3);g.lineTo(a[0]+4,a[1]);g.closePath();g.fill();
+ line(g,top,[top[0],top[1]-14],'#cfd8e2',1.6);gcirc(g,top[0],top[1]-14,1.5,'#ff3b3b');
+};
+LM.dframe=(g,b)=>{ // Dubai Frame
+ const{x,y,w,h}=b,cx=x+w/2,cy=y+h/2;gell(g,cx+10,cy+h*.4,w*.5,8,'rgba(60,50,20,.25)');
+ const gold=g.createLinearGradient(0,0,0,1);const col='#e8c24a';
+ for(const dx of[-1,1]){const px=cx+dx*w*.28;boxWalls(g,px-8,cy-8,16,16,0,92,col);}
+ const a=PR(cx-w*.28-8,cy+8,92),c=PR(cx+w*.28+8,cy+8,92);boxWalls(g,cx-w*.28-8,cy-8,w*.56+16,16,92,108,'#d4aa30','#f2d878');
+ const m=PR(cx,cy+8,100);g.fillStyle='rgba(160,200,230,.55)';const l0=PR(cx-w*.28+8,cy+8,0),r0=PR(cx+w*.28-8,cy+8,0),l1=PR(cx-w*.28+8,cy+8,92);g.fillRect(l0[0],l1[1],r0[0]-l0[0],l0[1]-l1[1]);
+};
+LM.gpyramid=(g,b)=>{ // Pyramide aus Sandstein
+ const{x,y,w,h}=b,z=b.z||90,cx=x+w/2,cy=y+h/2,ap=PR(cx,cy,z);
+ gell(g,cx+w*.3,y+h+4,w*.62,h*.14,'rgba(90,60,20,.25)');
+ const A=PR(x,y,0),B=PR(x+w,y,0),C=PR(x+w,y+h,0),D=PR(x,y+h,0),col=b.col||'#e2bf80';
+ poly(g,[D,A,ap],shade(col,.9));poly(g,[B,C,ap],shade(col,.68));poly(g,[C,D,ap],col);
+ g.strokeStyle='rgba(120,80,30,.35)';g.lineWidth=.8;for(let k=1;k<9;k++){const t=k/9;line(g,[C[0]+(ap[0]-C[0])*t,C[1]+(ap[1]-C[1])*t],[D[0]+(ap[0]-D[0])*t,D[1]+(ap[1]-D[1])*t]);}
+ g.fillStyle='rgba(255,240,200,.3)';poly(g,[D,[D[0]+(C[0]-D[0])*.5,D[1]],ap],'rgba(255,240,200,.18)');
+};
+LM.sphinx=(g,b)=>{ // Sphinx
+ const{x,y,w,h}=b,cx=x+w/2,cy=y+h/2,col='#d9b878',dk='#b8975a';gell(g,cx+14,y+h+3,w*.55,7,'rgba(90,60,20,.25)');
+ boxWalls(g,x+w*.12,y+h*.15,w*.76,h*.7,0,18,col,'#e6c98e');
+ boxWalls(g,x+w*.52,y+h*.22,w*.3,h*.55,18,40,col,'#e6c98e');
+ const hp=PR(x+w*.9,cy,50);gcirc(g,hp[0],hp[1],9,'#e0c080');
+ g.fillStyle='#2a6fb8';g.beginPath();g.moveTo(hp[0]-11,hp[1]-6);g.lineTo(hp[0]+11,hp[1]-6);g.lineTo(hp[0]+13,hp[1]+14);g.lineTo(hp[0]-13,hp[1]+14);g.closePath();g.fill();g.fillStyle='#e6c47e';g.fillRect(hp[0]-6,hp[1]-3,12,13);
+ g.fillStyle='#fff';g.fillRect(hp[0]-5,hp[1]-1,3,2);g.fillRect(hp[0]+2,hp[1]-1,3,2);
+ g.fillStyle=dk;g.fillRect(hp[0]-5,hp[1]+6,10,2);
+ const p1=PR(x+w*.9,y+h*.85,0),p2=PR(x+w*.9,y+h*.15,0);for(const p of[p1,p2]){g.fillStyle=col;g.fillRect(p[0]-5,p[1]-8,10,8);}
+};
+LM.obelisk=(g,b)=>{ // Obelisk
+ const cx=b.x+b.w/2,cy=b.y+b.h/2;gell(g,cx+14,cy+6,22,5,'rgba(90,60,20,.25)');
+ boxWalls(g,cx-10,cy-10,20,20,0,8,'#c9a870','#d9bc88');
+ const l0=PR(cx-6,cy+6,8),r0=PR(cx+6,cy+6,8),l1=PR(cx-3,cy+3,100),r1=PR(cx+3,cy+3,100),tp=PR(cx,cy+3,114);
+ poly(g,[l0,l1,r1,r0],'#d8b878');poly(g,[l1,tp,r1],'#f0c850');g.strokeStyle='rgba(120,80,30,.5)';g.lineWidth=.8;for(let k=1;k<5;k++){const t=k/5;line(g,[l0[0]+(l1[0]-l0[0])*t,l0[1]+(l1[1]-l0[1])*t],[r0[0]+(r1[0]-r0[0])*t,r0[1]+(r1[1]-r0[1])*t]);}
+};
+LM.lodge=(g,b)=>{ // Safari-Lodge mit Strohdach
+ const{x,y,w,h}=b,cx=x+w/2,cy=y+h/2,r=Math.min(w,h)*.42;gell(g,cx+8,cy+r*.7,r*1.15,r*.35,'rgba(70,40,10,.25)');
+ const p=PR(cx,cy,0);g.fillStyle='#c9996a';g.beginPath();g.ellipse(p[0],p[1],r,r*.5,0,0,6.283);g.fill();
+ const wp=PR(cx,cy,20);g.fillStyle='#c9996a';g.fillRect(wp[0]-r,wp[1],r*2,p[1]-wp[1]);g.beginPath();g.ellipse(wp[0],wp[1],r,r*.5,0,0,6.283);g.fill();
+ g.fillStyle='#a8845a';g.fillRect(wp[0]-r*.2,p[1]-14,r*.4,14);
+ const t=PR(cx,cy,56),rr=r*1.25;const gr=g.createLinearGradient(0,t[1],0,wp[1]);gr.addColorStop(0,'#c0a050');gr.addColorStop(1,'#8f6e2e');
+ g.fillStyle=gr;g.beginPath();g.moveTo(wp[0]-rr,wp[1]+3);g.lineTo(t[0],t[1]);g.lineTo(wp[0]+rr,wp[1]+3);g.quadraticCurveTo(wp[0],wp[1]+rr*.5,wp[0]-rr,wp[1]+3);g.fill();
+ g.strokeStyle='rgba(60,40,10,.35)';g.lineWidth=.8;for(let i=0;i<9;i++){const k=-rr+i*rr/4;g.beginPath();g.moveTo(t[0],t[1]);g.lineTo(wp[0]+k,wp[1]+3);g.stroke();}
+};
+LM.astation=(g,b)=>{ // Forschungsstation
+ const{x,y,w,h}=b,cx=x+w/2,cy=y+h/2;gell(g,cx+12,y+h+3,w*.55,6,'rgba(30,50,90,.22)');
+ const cols=['#e8662a','#2a6fb8','#e8b02a'];
+ for(let i=0;i<3;i++){const bx=x+i*w*.3,bw=w*.34;boxWalls(g,bx,y+h*.2+(i%2)*6,bw,h*.6,10,34,cols[i],'#f4f8fc');
+  winsS(g,bx,y+h*.2+(i%2)*6,bw,h*.6,14,30,{rows:1,cols:2,ww:5,wh:5,gap:10,frame:'#fff',glass:'#bfe3f5',lit:b.lit});
+  for(const dx of[.12,.88]){const p=PR(bx+bw*dx,y+h*.8+(i%2)*6,0),q=PR(bx+bw*dx,y+h*.8+(i%2)*6,10);line(g,p,q,'#444',2);}}
+ const d=PR(x+w*.5,y+h*.5,40);g.fillStyle='#f4f8fc';g.beginPath();g.arc(d[0],d[1],8,Math.PI,0);g.fill();g.strokeStyle='#aab';g.lineWidth=.8;g.stroke();
+ const m=PR(x+w*.85,y+h*.3,34),m2=PR(x+w*.85,y+h*.3,96);line(g,m,m2,'#555',1.8);gcirc(g,m2[0],m2[1],1.6,'#ff3b3b');
+};
+LM.iceberg=(g,b)=>{ // Eisberg
+ const{x,y,w,h}=b,cx=x+w/2,by=y+h;gell(g,cx+8,by,w*.55,h*.2,'rgba(40,80,130,.3)');
+ const pts=[[0,.9],[.08,.45],[.22,.5],[.3,.12],[.46,.3],[.58,0],[.72,.35],[.84,.28],[1,.9]];
+ g.beginPath();pts.forEach((p,i)=>{const P=PR(x+w*p[0],by,(1-p[1])*b.z*1.1);i?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1]);});g.closePath();
+ const gr=g.createLinearGradient(0,PR(cx,by,b.z)[1],0,PR(cx,by,0)[1]);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#9fd4ee');g.fillStyle=gr;g.fill();
+ g.strokeStyle='rgba(90,150,190,.6)';g.lineWidth=1;g.stroke();
+ g.fillStyle='rgba(120,180,220,.35)';g.beginPath();const p0=PR(cx,by,b.z*.9),p1=PR(x+w*.72,by,b.z*.35),p2=PR(x+w*.85,by,0),p3=PR(cx+4,by,0);g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.lineTo(p2[0],p2[1]);g.lineTo(p3[0],p3[1]);g.closePath();g.fill();
+};
+LM.pcolony=(g,b)=>{ // Pinguinkolonie auf dem Eis
+ const{x,y,w,h}=b;g.fillStyle='rgba(190,225,245,.6)';g.beginPath();g.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,6.283);g.fill();
+ let s=b.seed||5;const rn=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+ for(let i=0;i<14;i++){const px=x+w*(.1+rn()*.8),py=y+h*(.15+rn()*.7),sc=.8+rn()*.35;g.save();g.translate(px,py);g.scale(sc,sc);
+  gell(g,1,5,4.5,1.8,'rgba(30,60,100,.25)');g.fillStyle='#22262e';g.beginPath();g.ellipse(0,-1,4,6.2,0,0,6.283);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(0,0,2.5,4.4,0,0,6.283);g.fill();
+  gcirc(g,0,-7.4,2.6,'#22262e');g.fillStyle='#f5a623';g.beginPath();g.moveTo(-1,-7);g.lineTo(2.4,-6.4);g.lineTo(-1,-5.8);g.fill();gcirc(g,.8,-8,.5,'#fff');g.restore();}
+};
+
+/* ---- Tiere (Draufsicht, Kopf nach rechts) ---- */
+Object.assign(ANI,{panda:{r:10,wk:10,run:50,fd:60},camel:{r:13,wk:14,run:90,fd:90},elephant:{r:17,wk:11,run:70,fd:100},giraffe:{r:14,wk:13,run:110,fd:110},zebra:{r:11,wk:22,run:150,fd:130},lion:{r:11,wk:18,run:140,fd:150},penguin:{r:6,wk:12,run:70,fd:80},seal:{r:11,wk:6,run:34,fd:70},ibis:{r:5,wk:14,run:150,fd:110,fly:1}});
+ANI2.panda=(tm,mv,v,fl,ph)=>{
+ const w=mv?Math.sin(tm*8+ph)*1.4:0;shadow(11,8);ctx.fillStyle='#22222a';
+ ctx.beginPath();ctx.ellipse(5+w,-6,2.8,2,0,0,6.283);ctx.ellipse(5-w,6,2.8,2,0,0,6.283);ctx.ellipse(-6-w,-6,2.8,2,0,0,6.283);ctx.ellipse(-6+w,6,2.8,2,0,0,6.283);ctx.fill();
+ ctx.fillStyle='#f6f6f4';ctx.beginPath();ctx.ellipse(-2,0,9.5,6.6,0,0,6.283);ctx.fill();ctx.fillStyle='#22222a';ctx.fillRect(2,-6.4,3.4,12.8);
+ circ(9.4,0,5,'#f6f6f4');circ(8,-4.6,2,'#22222a');circ(8,4.6,2,'#22222a');circ(11.4,-2,1.5,'#22222a');circ(11.4,2,1.5,'#22222a');circ(14,0,1.3,'#22222a');
+};
+ANI2.camel=(tm,mv,v,fl,ph)=>{
+ const w=mv?Math.sin(tm*7+ph)*1.8:0;shadow(14,8);ctx.fillStyle='#a8814a';
+ ctx.beginPath();ctx.ellipse(5+w,-5,2.4,1.6,0,0,6.283);ctx.ellipse(5-w,5,2.4,1.6,0,0,6.283);ctx.ellipse(-8-w,-5,2.4,1.6,0,0,6.283);ctx.ellipse(-8+w,5,2.4,1.6,0,0,6.283);ctx.fill();
+ ctx.fillStyle='#c9a067';ctx.beginPath();ctx.ellipse(-2,0,12,6.4,0,0,6.283);ctx.fill();ctx.fillStyle='#b88e55';ctx.beginPath();ctx.ellipse(-5,0,4.2,5,0,0,6.283);ctx.ellipse(2,0,3.6,4.6,0,0,6.283);ctx.fill();
+ ctx.strokeStyle='#c9a067';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(9,0);ctx.quadraticCurveTo(14,0,17,0);ctx.stroke();circ(19,0,3,'#c9a067');ctx.fillStyle='#8a6a3a';ctx.beginPath();ctx.ellipse(21.6,0,1.8,1.6,0,0,6.283);ctx.fill();circ(18.4,-2,.6,'#222');circ(18.4,2,.6,'#222');
+};
+ANI2.elephant=(tm,mv,v,fl,ph)=>{
+ const w=mv?Math.sin(tm*5+ph)*1.4:0;shadow(19,12);ctx.fillStyle='#6f7680';
+ for(const [x,y,s] of [[7,-8,1],[7,8,-1],[-9,-8,-1],[-9,8,1]])circ(x+w*s,y,3.4,'#5a616a');
+ ctx.fillStyle='#8a929c';ctx.beginPath();ctx.ellipse(-1,0,16,10.5,0,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.14)';ctx.beginPath();ctx.ellipse(-2,-3,11,4,0,0,6.283);ctx.fill();
+ ctx.fillStyle='#7a828c';ctx.beginPath();ctx.ellipse(8,-9,5.6,4.2,.5,0,6.283);ctx.ellipse(8,9,5.6,4.2,-.5,0,6.283);ctx.fill();ctx.fillStyle='#c9a0a4';ctx.beginPath();ctx.ellipse(8,-9,3,2.4,.5,0,6.283);ctx.ellipse(8,9,3,2.4,-.5,0,6.283);ctx.fill();
+ circ(14,0,6.4,'#8a929c');ctx.strokeStyle='#8a929c';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(18,0);ctx.quadraticCurveTo(24,Math.sin(tm*3+ph)*3,26,Math.sin(tm*3+ph)*5);ctx.stroke();
+ ctx.strokeStyle='#f4f0e0';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(17,-3);ctx.lineTo(23,-5);ctx.moveTo(17,3);ctx.lineTo(23,5);ctx.stroke();circ(16,-3.6,.8,'#111');circ(16,3.6,.8,'#111');
+ ctx.strokeStyle='#7a828c';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(-20,Math.sin(tm*4+ph)*2);ctx.stroke();
+};
+ANI2.giraffe=(tm,mv,v,fl,ph)=>{
+ const w=mv?Math.sin(tm*8+ph)*1.6:0;shadow(13,8);ctx.fillStyle='#8a6a2a';
+ ctx.beginPath();ctx.ellipse(4+w,-5,2.4,1.5,0,0,6.283);ctx.ellipse(4-w,5,2.4,1.5,0,0,6.283);ctx.ellipse(-8-w,-5,2.4,1.5,0,0,6.283);ctx.ellipse(-8+w,5,2.4,1.5,0,0,6.283);ctx.fill();
+ ctx.fillStyle='#e6b24a';ctx.beginPath();ctx.ellipse(-2,0,10.5,6,0,0,6.283);ctx.fill();
+ ctx.strokeStyle='#e6b24a';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(17,0);ctx.stroke();circ(19,0,3.6,'#e6b24a');ctx.fillStyle='#b8862e';ctx.beginPath();ctx.ellipse(22,0,2,1.7,0,0,6.283);ctx.fill();
+ circ(18,-3,1,'#8a5a1a');circ(18,3,1,'#8a5a1a');ctx.fillStyle='#8a5a1a';for(const [x,y,s] of [[-7,-2,1.6],[-2,2,1.8],[3,-2,1.4],[-5,3,1.2],[0,-3,1.3],[8,0,1.1],[12,0,1.1],[-9,0,1.2]])circ(x,y,s,'#9a6a22');
+};
+ANI2.zebra=(tm,mv,v,fl,ph)=>{
+ const w=mv?Math.sin(tm*10+ph)*1.8:0;shadow(12,7);ctx.fillStyle='#2a2a30';
+ ctx.beginPath();ctx.ellipse(5+w,-4.6,2.4,1.4,0,0,6.283);ctx.ellipse(5-w,4.6,2.4,1.4,0,0,6.283);ctx.ellipse(-7-w,-4.6,2.4,1.4,0,0,6.283);ctx.ellipse(-7+w,4.6,2.4,1.4,0,0,6.283);ctx.fill();
+ ctx.fillStyle='#f6f6f4';ctx.beginPath();ctx.ellipse(-1,0,10,5.6,0,0,6.283);ctx.fill();ctx.fillStyle='#22222a';for(let i=-4;i<=4;i++){ctx.fillRect(i*2.2-1,-5.2+Math.abs(i)*.3,1.3,10.4-Math.abs(i)*.6);}
+ ctx.fillStyle='#f6f6f4';ctx.beginPath();ctx.ellipse(11.4,0,5,3.3,0,0,6.283);ctx.fill();ctx.fillStyle='#22222a';ctx.fillRect(10,-3,1.2,6);ctx.fillRect(12.6,-3,1.2,6);ctx.beginPath();ctx.ellipse(15.6,0,1.4,2,0,0,6.283);ctx.fill();ctx.fillRect(6,-1,3,2);
+ ctx.strokeStyle='#22222a';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-11,0);ctx.lineTo(-15,Math.sin(tm*5+ph)*2);ctx.stroke();
+};
+ANI2.lion=(tm,mv,v,fl,ph)=>{
+ const w=mv?Math.sin(tm*9+ph)*1.6:0;shadow(12,8);ctx.fillStyle='#b8863a';
+ ctx.beginPath();ctx.ellipse(5+w,-4.6,2.6,1.6,0,0,6.283);ctx.ellipse(5-w,4.6,2.6,1.6,0,0,6.283);ctx.ellipse(-7-w,-4.6,2.6,1.6,0,0,6.283);ctx.ellipse(-7+w,4.6,2.6,1.6,0,0,6.283);ctx.fill();
+ ctx.fillStyle='#d9a550';ctx.beginPath();ctx.ellipse(-2,0,10,5.6,0,0,6.283);ctx.fill();
+ ctx.strokeStyle='#b8863a';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-11,0);ctx.quadraticCurveTo(-16,Math.sin(tm*3+ph)*3,-19,Math.sin(tm*3+ph)*4);ctx.stroke();circ(-19,Math.sin(tm*3+ph)*4,1.8,'#5a3a14');
+ circ(9,0,7,'#8a5a1e');circ(9,0,5.2,'#e0b060');circ(7.4,-4.6,1.6,'#c8964a');circ(7.4,4.6,1.6,'#c8964a');circ(12.4,0,2,'#f0d8a8');circ(14,0,.9,'#3a1e0e');circ(11,-1.8,.6,'#111');circ(11,1.8,.6,'#111');
+};
+ANI2.penguin=(tm,mv,v,fl,ph)=>{
+ const w=mv?Math.sin(tm*10+ph)*.14:0;shadow(5,4);ctx.rotate(w);
+ ctx.fillStyle='#f5a623';ctx.beginPath();ctx.ellipse(1,-2.6,2.6,1.2,0,0,6.283);ctx.ellipse(1,2.6,2.6,1.2,0,0,6.283);ctx.fill();
+ ctx.fillStyle='#22262e';ctx.beginPath();ctx.ellipse(-1,0,5.4,4.4,0,0,6.283);ctx.fill();ctx.beginPath();ctx.ellipse(-1,-4.6,3.2,1.2,.5,0,6.283);ctx.ellipse(-1,4.6,3.2,1.2,-.5,0,6.283);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(.2,0,3.4,2.8,0,0,6.283);ctx.fill();circ(4.6,0,2.6,'#22262e');ctx.fillStyle='#f5a623';ctx.beginPath();ctx.moveTo(6.4,-1);ctx.lineTo(9,0);ctx.lineTo(6.4,1);ctx.fill();circ(5.2,-1.2,.5,'#fff');circ(5.2,1.2,.5,'#fff');
+};
+ANI2.seal=(tm,mv,v,fl,ph)=>{
+ shadow(12,6);ctx.fillStyle='#8a929c';ctx.beginPath();ctx.ellipse(-2,0,11,5.4,0,0,6.283);ctx.fill();ctx.fillStyle='#a8b0ba';ctx.beginPath();ctx.ellipse(-3,-1.4,8,2.6,0,0,6.283);ctx.fill();
+ ctx.fillStyle='#6f7780';ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-17,-3+Math.sin(tm*3+ph)*1.5);ctx.lineTo(-17,3+Math.sin(tm*3+ph)*1.5);ctx.fill();ctx.beginPath();ctx.ellipse(2,-5.4,3,1.2,.5,0,6.283);ctx.ellipse(2,5.4,3,1.2,-.5,0,6.283);ctx.fill();
+ circ(10,0,4,'#9aa2ac');circ(13.4,0,1.5,'#222');circ(11,-1.8,.8,'#111');circ(11,1.8,.8,'#111');ctx.strokeStyle='#ddd';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(13,-1);ctx.lineTo(16,-2.6);ctx.moveTo(13,1);ctx.lineTo(16,2.6);ctx.stroke();
+};
+ANI2.ibis=(tm,mv,v,fl,ph)=>{shadow(5,3);ctx.fillStyle='#f4f4f0';ctx.beginPath();ctx.ellipse(0,0,5,3.2,0,0,6.283);ctx.fill();circ(5,0,2,'#2a2a2a');ctx.strokeStyle='#2a2a2a';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(6.4,0);ctx.quadraticCurveTo(9,1,10,2.6);ctx.stroke();};
+Object.assign(CITY_ANIMALS,{
+ tokio:[['pigeon',8,0],['dog',3,1],['fox',2,0],['squirrel',2,0],['deer',3,0]],
+ peking:[['panda',3,0],['pigeon',6,0],['dog',3,2],['squirrel',3,0],['deer',2,0]],
+ dubai:[['camel',4,0],['flamingo',5,0],['pigeon',4,0],['dog',2,3]],
+ aegypten:[['camel',5,0],['dog',3,0],['pigeon',4,0],['ibis',4,0],['donkey',0,0]].filter(a=>a[1]>0),
+ namibia:[['elephant',2,0],['giraffe',3,0],['zebra',5,0],['lion',2,0],['emu',3,0],['jaguar',0,0]].filter(a=>a[1]>0),
+ antarktis:[['penguin',12,0],['seal',4,0]]
+});
+
+LM.mshop=(g,b)=>{ // generischer Laden/Café mit Markise und Laternen
+ const{x,y,w,h}=b,z=b.z||34,col=b.col||'#c0392b',wall=b.wall||'#efe3c8';gell(g,x+w/2+6,y+h+3,w/2+8,6,'rgba(50,30,10,.25)');
+ boxWalls(g,x,y,w,h,0,z,wall);
+ winsS(g,x,y,w,h,6,z-4,{rows:1,cols:Math.max(2,Math.floor(w/34)),ww:12,wh:10,gap:30,frame:'#fff',glass:'#a8c8e0',lit:b.lit,door:b.dx});
+ quad(g,PR(x-6,y+h,z-4),PR(x+w+6,y+h,z-4),PR(x+w+6,y+h+12,z-12),PR(x-6,y+h+12,z-12),col);
+ g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;for(let k=1;k<9;k++){const u=x-6+(w+12)*k/9,a=PR(u,y+h,z-4),c=PR(u,y+h+12,z-12);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(c[0],c[1]);g.stroke();}
+ for(const u of[.2,.5,.8]){const p=PR(x+w*u,y+h+14,z-14);line(g,[p[0],p[1]-6],p,'#444',.8);gcirc(g,p[0],p[1]+3,3.4,b.lit?'#ffd54a':'#e04a3a');}
+ const t=PR(x+w/2,y+h/2,z+1);g.fillStyle=b.roof||'#8a6a4a';g.fillRect(t[0]-w*.4,t[1]-3,w*.8,3);
+};
+
 /* ===== details.js: Läden, Straßenmöbel, geparkte Autos, Passanten ===== */
 const CITYDET={
  berlin:{car:['trabi','trabi','auto'],box:'#f2c200',shops:['Bäckerei','Currywurst','Kiosk','Späti','Apotheke','Blumen'],awn:['#c0392b','#2e75d6','#2f9e5a'],hyd:'#d62828'},
@@ -3115,6 +3365,179 @@ CITIES.push({weather:'rain',id:'venedig',name:'Venedig',icon:'🛶',blurb:'Kanä
 CITIES.splice(CITIES.length-2,0,CITIES.pop());
 CITIES.forEach(c=>{c.open=true;});
 
+/* ===== data_cities2.js: Tokio, Peking, Dubai, Ägypten, Namibia, Antarktis ===== */
+function mkWorld(o){
+ // gemeinsames Straßennetz wie Texas/Australien; o.lands = Liste, o.trees, o.pal, o.veh ...
+ return function(){
+  const R=[
+   {id:'hwy66',w:86,main:1,traffic:1,pts:[[150,1200],[3250,1200]]},
+   {id:'main1',w:60,main:1,traffic:1,pts:[[1300,150],[1300,2250]]},{id:'main2',w:60,main:1,traffic:1,pts:[[2100,150],[2100,2250]]},
+   {id:'nring',w:48,pts:[[500,600],[3000,600]]},{id:'sring',w:48,main:1,traffic:1,pts:[[500,1800],[3000,1800]]},
+   {id:'west',w:44,pts:[[500,600],[500,1800]]},{id:'east',w:44,pts:[[3000,600],[3000,1800]]},
+   {id:'ranch',w:38,pts:[[2100,2050],[2800,2050],[2800,1800]]}];
+  const lands=o.lands.concat([{k:'lk',n:'Lebkuchenhaus',x:2750,y:760,w:120,h:90,act:'bake',fit:true}]);
+  return{W:3400,H:2400,roads:R,rivers:o.rivers||[],ponds:o.ponds||[],lands,market:{x:1020,y:1440,fit:true},start:{x:1300,y:1215},
+   houses:o.houses||{dens:.5,step:66,gap:12,lights:.55,tree:.05},palAt:()=>o.pal,trees:o.trees,edge:o.edge,
+   bonus:o.bonus,vehicles:o.veh,traffic:o.traffic,lamp:'mod',lampAll:1,decor:o.decor||{snowmen:3,benches:3}};
+ };
+}
+const PH=(k,n,x,y,w,h,z,msg,extra)=>Object.assign({k,n,x,y,w,h,z,cr:'small',photo:1,act:'photo',msg},extra||{});
+
+/* ---------- Tokio ---------- */
+CITIES.push({weather:'rain',id:'tokio',name:'Tokio',icon:'🗼',blurb:'Tokyo Tower, Kirschblüten & Ramen – Weihnachten in Japan',seed:101,gifts:8,par:420,
+ mood:{dark:.12,fog:.08,snow:.5,tint:'#2a2050'},ground:{c:'#e9e4dc',pat:'snow'},roadStyle:'city',kids:['cap','madl'],lamp:'mod',noIce:0,
+ texts:{
+  intro:'Konnichiwa, Tokio! Bring die Geschenke zu den goldenen Türen. Und stärk dich am Ramen-Stand, sonst wirst du müde wie ein Panda nach dem Mittagsschlaf!',
+  greet:['Konnichiwa! Ich bin ein kleiner Tokio-Wichtel!','Die Kinder warten schon, unter den Kirschblüten!','Pass auf, es regnet gleich!','Probier die heißen Ramen!'],
+  thanks:'„Arigato, lieber Weihnachtsmann!“',stun:'Ein kleiner Wichtel hält dich auf: „Hast du einen Lebkuchen für mich?“ Schneeballschlacht!',kidok:'„Oishii, mega lecker!“ Der kleine Wichtel freut sich über den Lebkuchen 🍪',
+  market:'Ramen-Markt',hungry:'Du siehst hungrig aus! Der Ramen-Markt ist Richtung '},
+ stands:[{n:'Ramen',e:'🍜',c:'#c0502a',gain:50,turbo:0,msg:'Heiß und herzhaft!'},{n:'Sushi',e:'🍣',c:'#e8603a',gain:40,turbo:4,msg:'Frisch gerollt!'},{n:'Onigiri',e:'🍙',c:'#6a8a6a',gain:35,turbo:6,msg:'Reisbällchen zum Mitnehmen!'},{n:'Dango',e:'🍡',c:'#f4a0b8',gain:25,turbo:10,msg:'Süß und klebrig!'},{n:'Matcha-Tee',e:'🍵',c:'#5a9a4a',gain:30,turbo:8,msg:'Grün und belebend!'},{n:'Taiyaki',e:'🐟',c:'#d9a050',gain:40,turbo:0,msg:'Fisch-Waffel mit Füllung!'}],
+ names:['Haru','Sakura','Yuki','Ren','Mei','Kenji','Aiko','Taro','Hana','Sora','Mio','Daiki'],
+ build:mkWorld({pal:'tokyo',edge:'sakura',trees:{n:170,kinds:['sakura','sakura','conifer','conifer','sakura'],r:[10,15]},
+  bonus:['taxi','van','moto','bus'],
+  lands:[
+   PH('torii','Torii-Tor',420,1130,100,24,56,'Das große rote Torii-Tor! Foto 📸'),
+   {k:'mshop',n:'Ramen-Bar',x:1700,y:960,w:150,h:76,z:34,act:'meal',lit:1,col:'#c23a2a'},
+   PH('tokyotower','Tokyo Tower',1700,1480,60,40,190,'Der rot-weiße Tokyo Tower! Foto 📸',{lit:1}),
+   PH('pagoda','Pagode',900,2060,120,120,120,'Eine fünfstöckige Pagode! Foto 📸'),
+   PH('fuji','Fuji',2550,1470,300,120,120,'Der schneebedeckte Berg Fuji! Foto 📸'),
+   PH('torii','Torii-Tor',2520,960,100,24,56,'Noch ein Torii-Tor! Foto 📸'),
+   {k:'mshop',n:'Spielhalle',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
+  veh:[{t:'taxi',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'van',road:'hwy66',f:.75},{t:'moto',road:'nring',f:.4},{t:'taxi',road:'main2',f:.5}],
+  traffic:[{t:'taxi',n:3,spd:96},{t:'van',n:2,spd:88},{t:'bus',n:2,spd:78},{t:'moto',n:1,spd:100}],
+  ponds:[{x:1750,y:2080,rx:150,ry:70}]})
+});
+
+/* ---------- Peking ---------- */
+CITIES.push({weather:'dust',id:'peking',name:'Peking',icon:'🐼',blurb:'Verbotene Stadt, Große Mauer & Pandas – Weihnachten in China',seed:102,gifts:8,par:430,
+ mood:{dark:.06,fog:.15,snow:.7,tint:'#3a2a30'},ground:{c:'#e6dfd2',pat:'snow'},roadStyle:'city',kids:['cap','knit'],lamp:'mod',noIce:0,
+ texts:{
+  intro:'Ni hao, Peking! Bring die Geschenke zu den goldenen Türen. Und stärk dich am Jiaozi-Stand, sonst wirst du langsamer als ein Panda beim Bambusessen!',
+  greet:['Ni hao! Ich bin ein kleiner Peking-Wichtel!','Die Kinder warten schon, bei den roten Laternen!','Pass auf die Pandas auf!','Probier die Teigtaschen!'],
+  thanks:'„Xiexie, lieber Weihnachtsmann!“',stun:'Ein kleiner Wichtel hält dich auf: „Hast du einen Lebkuchen für mich?“ Schneeballschlacht!',kidok:'„Hao chi, mega lecker!“ Der kleine Wichtel freut sich über den Lebkuchen 🍪',
+  market:'Jiaozi-Markt',hungry:'Du siehst hungrig aus! Der Jiaozi-Markt ist Richtung '},
+ stands:[{n:'Jiaozi',e:'🥟',c:'#e0b060',gain:50,turbo:0,msg:'Dampfend gefüllt!'},{n:'Pekingente',e:'🦆',c:'#a0502a',gain:45,turbo:0,msg:'Knusprig und saftig!'},{n:'Nudelsuppe',e:'🍜',c:'#c0502a',gain:40,turbo:4,msg:'Lang und lecker!'},{n:'Tanghulu',e:'🍡',c:'#d62828',gain:25,turbo:10,msg:'Kandierte Früchte am Stiel!'},{n:'Jasmintee',e:'🍵',c:'#8aaa4a',gain:30,turbo:8,msg:'Duftet nach Blüten!'},{n:'Mondkuchen',e:'🥮',c:'#c9953a',gain:35,turbo:6,msg:'Süße Füllung!'}],
+ names:['Wei','Mei','Li','Jun','Xiao','Chen','Lan','Bao','Ling','Hao','Yan','Tian'],
+ build:mkWorld({pal:'peking',edge:'bamboo',trees:{n:170,kinds:['bamboo','bamboo','conifer','bare','sakura'],r:[10,15]},
+  bonus:['taxi','van','moto','bus'],
+  lands:[
+   PH('cgate','Tor der Verbotenen Stadt',420,1130,200,60,60,'Das Tor der Verbotenen Stadt! Foto 📸'),
+   {k:'mshop',n:'Teehaus',x:1700,y:960,w:150,h:76,z:34,act:'meal',lit:1,col:'#c23a2a'},
+   PH('tiantan','Himmelstempel',1700,1480,180,150,110,'Der Himmelstempel! Foto 📸'),
+   PH('gwall','Große Mauer',900,2060,420,60,50,'Die Große Mauer! Foto 📸'),
+   PH('pagoda','Pagode',2550,1470,120,120,120,'Eine Pagode mit goldenen Dächern! Foto 📸',{wall:'#b5302a',roof:'#e8b830'}),
+   PH('torii','Paifang-Tor',2520,960,100,24,56,'Ein rotes Ehrentor! Foto 📸'),
+   {k:'mshop',n:'Laternenladen',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
+  veh:[{t:'taxi',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'van',road:'hwy66',f:.75},{t:'moto',road:'nring',f:.4},{t:'taxi',road:'main2',f:.5}],
+  traffic:[{t:'taxi',n:3,spd:94},{t:'van',n:2,spd:86},{t:'bus',n:2,spd:78},{t:'moto',n:1,spd:100}],
+  ponds:[{x:1750,y:2080,rx:150,ry:70}]})
+});
+
+/* ---------- Dubai ---------- */
+CITIES.push({weather:'sand',id:'dubai',name:'Dubai',icon:'🏙️',blurb:'Wolkenkratzer, Wüste & Kamele – Weihnachten am Golf',seed:103,gifts:8,par:430,
+ mood:{dark:0,fog:0,snow:.12},sand:1,ground:{c:'#ecd9a8',pat:'sand'},roadStyle:'desert',roadCol:['#e9d8b0','#7a746a'],pathCol:['#c9b184','#f0e2bf','rgba(120,90,40,.25)'],kids:['bub','madl'],lamp:'mod',noIce:1,
+ texts:{
+  intro:'Marhaba, Dubai! Bring die Geschenke zu den goldenen Türen. Und stärk dich am Datteln-Markt, sonst wirst du schlapper als ein Kamel ohne Wasser!',
+  greet:['Marhaba! Ich bin ein kleiner Wüsten-Wichtel!','Die Kinder warten schon, unter dem höchsten Turm der Welt!','Pass auf die Kamele auf!','Probier die süßen Datteln!'],
+  thanks:'„Shukran, lieber Weihnachtsmann!“',stun:'Ein kleiner Wichtel hält dich auf: „Hast du einen Lebkuchen für mich?“ Schneeballschlacht!',kidok:'„Lazeez, mega lecker!“ Der kleine Wichtel freut sich über den Lebkuchen 🍪',
+  market:'Datteln-Markt',hungry:'Du siehst hungrig aus! Der Datteln-Markt ist Richtung '},
+ stands:[{n:'Datteln',e:'🌴',c:'#7a4a22',gain:40,turbo:4,msg:'Süß wie Honig!'},{n:'Falafel',e:'🧆',c:'#8a6a2a',gain:45,turbo:0,msg:'Knusprig und würzig!'},{n:'Shawarma',e:'🌯',c:'#c9953a',gain:50,turbo:0,msg:'Saftig gerollt!'},{n:'Baklava',e:'🍯',c:'#e0a020',gain:30,turbo:8,msg:'Blättrig und süß!'},{n:'Kardamom-Kaffee',e:'☕',c:'#6a4a2a',gain:25,turbo:10,msg:'Heiß und aromatisch!'},{n:'Mango-Saft',e:'🥭',c:'#f08a2a',gain:35,turbo:6,msg:'Eiskalt und fruchtig!'}],
+ names:['Omar','Layla','Zayed','Amira','Khalid','Noor','Yusuf','Sara','Rashid','Mariam','Hamza','Dana'],
+ build:mkWorld({pal:'dubai',edge:'cactus',trees:{n:130,kinds:['palm','palm','scrub','scrub','pear'],r:[10,15]},
+  bonus:['jeep','sport','limo','quad'],
+  lands:[
+   PH('dframe','Dubai Frame',420,1130,180,40,110,'Der goldene Dubai Frame! Foto 📸'),
+   {k:'mshop',n:'Café',x:1700,y:960,w:150,h:76,z:34,act:'meal',lit:1,col:'#c23a2a'},
+   PH('burj','Burj Khalifa',1700,1480,60,50,210,'Der höchste Turm der Welt! Foto 📸',{lit:1}),
+   PH('burjarab','Burj Al Arab',900,2060,150,100,150,'Das Segel-Hotel Burj Al Arab! Foto 📸',{lit:1}),
+   {k:'dune',n:'Düne',x:2550,y:1470,w:380,h:150,z:0},
+   PH('burj','Hochhaus',2520,960,60,50,150,'Ein Wolkenkratzer funkelt! Foto 📸',{lit:1}),
+   {k:'mshop',n:'Souk',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
+  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'limo',road:'hwy66',f:.75},{t:'sport',road:'nring',f:.4},{t:'jeep',road:'main2',f:.5}],
+  traffic:[{t:'jeep',n:3,spd:98},{t:'sport',n:2,spd:104},{t:'limo',n:1,spd:90},{t:'bus',n:2,spd:76}],
+  ponds:[{x:1750,y:2080,rx:150,ry:70}]})
+});
+
+/* ---------- Ägypten ---------- */
+CITIES.push({weather:'sand',id:'aegypten',name:'Ägypten',icon:'🔺',blurb:'Pyramiden, Sphinx & der Nil – Weihnachten bei den Pharaonen',seed:104,gifts:8,par:430,
+ mood:{dark:0,fog:0,snow:.1},sand:1,ground:{c:'#ead2a0',pat:'sand'},roadStyle:'desert',roadCol:['#e6d1a2','#7a6f66'],pathCol:['#a58a5e','#dcc397','rgba(110,80,40,.28)'],kids:['bub','cap'],lamp:'mod',noIce:1,
+ texts:{
+  intro:'Marhaba, Ägypten! Bring die Geschenke zu den goldenen Türen. Und stärk dich am Basar, sonst wirst du müde wie eine Mumie!',
+  greet:['Marhaba! Ich bin ein kleiner Pharao-Wichtel!','Die Kinder warten schon bei den Pyramiden!','Pass auf, ein Sandsturm zieht auf!','Probier die frischen Falafel!'],
+  thanks:'„Shukran, lieber Weihnachtsmann! Du bist ein Pharao der Geschenke!“',stun:'Ein kleiner Wichtel hält dich auf: „Hast du einen Lebkuchen für mich?“ Schneeballschlacht!',kidok:'„Lazeez, mega lecker!“ Der kleine Wichtel freut sich über den Lebkuchen 🍪',
+  market:'Basar',hungry:'Du siehst hungrig aus! Der Basar ist Richtung '},
+ stands:[{n:'Koshari',e:'🍛',c:'#a0502a',gain:50,turbo:0,msg:'Bunt und sättigend!'},{n:'Falafel',e:'🧆',c:'#8a6a2a',gain:40,turbo:4,msg:'Knusprig und würzig!'},{n:'Fladenbrot',e:'🫓',c:'#d9a050',gain:30,turbo:8,msg:'Frisch gebacken!'},{n:'Hibiskus-Tee',e:'🍹',c:'#b5223a',gain:25,turbo:10,msg:'Rot und erfrischend!'},{n:'Datteln',e:'🌴',c:'#7a4a22',gain:35,turbo:6,msg:'Süß wie Honig!'},{n:'Basbousa',e:'🍰',c:'#e0b050',gain:40,turbo:0,msg:'Süßer Grießkuchen!'}],
+ names:['Amun','Nefertari','Ramses','Cleo','Tut','Isis','Horus','Nofret','Khufu','Hatschepsut','Anuk','Sobek'],
+ build:mkWorld({pal:'egypt',edge:'palm',trees:{n:130,kinds:['palm','palm','scrub','scrub','pear'],r:[10,15]},
+  bonus:['jeep','quad','enduro','pickup'],
+  lands:[
+   PH('obelisk','Obelisk',420,1130,50,50,114,'Ein hoher Obelisk! Foto 📸'),
+   {k:'mshop',n:'Basar-Café',x:1700,y:960,w:150,h:76,z:34,act:'meal',lit:1,col:'#c23a2a'},
+   PH('gpyramid','Cheops-Pyramide',1700,1480,230,200,150,'Die große Pyramide! Foto 📸'),
+   PH('sphinx','Sphinx',900,2060,220,110,50,'Die Sphinx! Foto 📸'),
+   PH('gpyramid','Pyramide',2550,1470,170,150,110,'Noch eine Pyramide! Foto 📸',{col:'#d9b878'}),
+   PH('obelisk','Obelisk',2520,960,50,50,114,'Ein Obelisk glitzert im Sand! Foto 📸'),
+   {k:'oasis',n:'Oase',x:1050,y:1000,w:170,h:110,z:0},{k:'opalms',n:'',x:1050,y:1000,w:170,h:110,z:30},
+   {k:'mshop',n:'Basar',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
+  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'pickup',road:'hwy66',f:.75},{t:'deer',road:'nring',f:.4},{t:'quad',road:'main2',f:.5}],
+  traffic:[{t:'jeep',n:2,spd:92},{t:'pickup',n:3,spd:94},{t:'quad',n:1,spd:84},{t:'bus',n:1,spd:70}],
+  ponds:[{x:1750,y:2080,rx:200,ry:90}]})
+});
+
+/* ---------- Namibia (Safari) ---------- */
+CITIES.push({weather:'thunder',id:'namibia',name:'Safari Namibia',icon:'🦒',blurb:'Elefanten, Giraffen & Löwen – Weihnachten in der Savanne',seed:105,gifts:8,par:430,
+ mood:{dark:0,fog:.04,snow:.1},sand:1,ground:{c:'#d9b27a',pat:'sand'},roadStyle:'desert',roadCol:['#c9996a','#6a5a4a'],pathCol:['#a8814f','#e0c590','rgba(90,60,30,.28)'],kids:['cap','bub'],lamp:'mod',noIce:1,
+ texts:{
+  intro:'Hallo, Namibia! Bring die Geschenke zu den goldenen Türen. Und stärk dich am Braai-Stand, sonst bist du langsamer als eine Schildkröte!',
+  greet:['Hallo! Ich bin ein kleiner Safari-Wichtel!','Die Kinder warten schon an der Wasserstelle!','Pass auf die Elefanten auf!','Probier das Biltong vom Braai!'],
+  thanks:'„Danke, lieber Weihnachtsmann! Das ist ein Abenteuer-Geschenk!“',stun:'Ein kleiner Safari-Wichtel hält dich auf: „Hast du einen Lebkuchen für mich?“ Schneeballschlacht!',kidok:'„Mega lecker!“ Der kleine Wichtel freut sich über den Lebkuchen 🍪',
+  market:'Braai-Markt',hungry:'Du siehst hungrig aus! Der Braai-Markt ist Richtung '},
+ stands:[{n:'Braai-Würstchen',e:'🌭',c:'#c0502a',gain:50,turbo:0,msg:'Vom Holzkohlegrill!'},{n:'Biltong',e:'🥩',c:'#7a3a22',gain:40,turbo:4,msg:'Luftgetrocknet und würzig!'},{n:'Mais-Brei',e:'🌽',c:'#e0b040',gain:35,turbo:6,msg:'Warm und sättigend!'},{n:'Rooibos-Tee',e:'🍵',c:'#b5442a',gain:25,turbo:10,msg:'Rot und lecker!'},{n:'Melktert',e:'🥧',c:'#e8c880',gain:30,turbo:8,msg:'Süße Milchtarte!'},{n:'Mango',e:'🥭',c:'#f08a2a',gain:35,turbo:6,msg:'Saftig und süß!'}],
+ names:['Thabo','Amara','Kofi','Nia','Jabu','Sipho','Zola','Tendai','Ayo','Lerato','Kwame','Zuri'],
+ build:mkWorld({pal:'namibia',edge:'quiver',trees:{n:150,kinds:['acacia','acacia','quiver','deadtree','scrub','scrub'],r:[10,15]},
+  bonus:['jeep','pickup','quad','enduro'],
+  lands:[
+   PH('lodge','Safari-Lodge',420,1130,130,110,56,'Eine Lodge mit Strohdach! Foto 📸'),
+   {k:'abbq',n:'Braai',x:1700,y:960,w:150,h:76,z:36,act:'meal',lit:1},
+   PH('lodge','Lodge',1700,1480,150,130,60,'Die große Safari-Lodge! Foto 📸'),
+   PH('dune','Sossusvlei-Düne',900,2060,420,170,0,'Die rote Düne Sossusvlei! Foto 📸',{cr:'none'}),
+   PH('dune','Dune 45',2550,1470,380,160,0,'Die berühmte Dune 45! Foto 📸',{cr:'none'}),
+   {k:'oasis',n:'Wasserstelle',x:2520,y:960,w:170,h:110,z:0},
+   {k:'oasis',n:'Wasserstelle',x:1050,y:1000,w:170,h:110,z:0},
+   {k:'mshop',n:'Buschladen',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
+  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'pickup',road:'hwy66',f:.75},{t:'deer',road:'nring',f:.4},{t:'quad',road:'main2',f:.5}],
+  traffic:[{t:'jeep',n:3,spd:92},{t:'pickup',n:2,spd:90},{t:'quad',n:1,spd:84}],
+  ponds:[{x:1750,y:2080,rx:180,ry:80}]})
+});
+
+/* ---------- Antarktis ---------- */
+CITIES.push({weather:'blizzard',id:'antarktis',name:'Antarktis',icon:'🐧',blurb:'Pinguine, Eisberge & Forschungsstation – Weihnachten am Südpol',seed:106,gifts:8,par:430,noStd:['station','veg'],
+ mood:{dark:.18,fog:.1,snow:1.4,tint:'#102a5a'},ground:{c:'#eef5fb',pat:'snow'},roadStyle:'village',kids:['knit','cap'],lamp:'cane',
+ texts:{
+  intro:'Brrr, Antarktis! Bring die Geschenke zu den goldenen Türen. Und stärk dich in der Forscher-Küche, sonst frierst du schneller als ein Eiswürfel!',
+  greet:['Brrr! Ich bin ein kleiner Forscher-Wichtel!','Die Kinder warten schon bei den Pinguinen!','Pass auf, ein Eissturm zieht auf!','Probier die heiße Schokolade!'],
+  thanks:'„Danke, lieber Weihnachtsmann! Das wärmt mich auf!“',stun:'Ein kleiner Forscher hält dich auf: „Hast du einen Lebkuchen für mich?“ Schneeballschlacht!',kidok:'„Mmh, mega lecker!“ Der kleine Forscher freut sich über den Lebkuchen 🍪',
+  market:'Forscher-Küche',hungry:'Du siehst hungrig aus! Die Forscher-Küche ist Richtung '},
+ stands:[{n:'Heiße Schokolade',e:'☕',c:'#6a4a2a',gain:35,turbo:6,msg:'Schön warm!'},{n:'Eintopf',e:'🍲',c:'#a0502a',gain:50,turbo:0,msg:'Heiß und herzhaft!'},{n:'Müsliriegel',e:'🍫',c:'#8a5a33',gain:25,turbo:10,msg:'Energie für unterwegs!'},{n:'Fisch-Suppe',e:'🐟',c:'#4a8ac0',gain:40,turbo:4,msg:'Frisch gefangen!'},{n:'Lebkuchen',e:'🍪',c:'#8a5a33',gain:30,turbo:8,msg:'Frisch aus dem Ofen!'},{n:'Punsch',e:'🍵',c:'#c42222',gain:30,turbo:6,msg:'Heiß und fruchtig!'}],
+ names:['Pingu','Frost','Elsa','Nanuk','Flocke','Eisi','Polly','Gletscher','Schneck','Kalle','Lotte','Floki'],
+ build:mkWorld({pal:'antarkt',edge:'conifer',trees:{n:40,kinds:['bare','conifer'],r:[11,15],blob:true},
+  bonus:['pflug','moto','quad','van'],
+  lands:[
+   PH('astation','Forschungsstation',420,1130,200,90,40,'Die Forschungsstation! Foto 📸',{lit:1}),
+   {k:'mshop',n:'Forscher-Küche',x:1700,y:960,w:150,h:76,z:34,act:'meal',lit:1,col:'#2a6fb8',wall:'#e8662a'},
+   PH('iceberg','Eisberg',1700,1480,260,150,110,'Ein riesiger Eisberg! Foto 📸'),
+   PH('pcolony','Pinguinkolonie',900,2060,300,170,0,'Hunderte Pinguine! Foto 📸',{cr:'none'}),
+   PH('iceberg','Eisberg',2550,1470,240,140,100,'Der blaue Eisberg! Foto 📸'),
+   PH('astation','Funkstation',2520,960,160,80,40,'Die Funkstation mit Antenne! Foto 📸',{lit:1}),
+   {k:'igloo',n:'Iglu',x:700,y:1500,w:56,h:56,cr:'small'},{k:'igloo',n:'Iglu',x:1050,y:1000,w:56,h:56,cr:'small'},
+   {k:'rink',n:'Eisfeld',x:3000,y:2100,w:220,h:130,act:'skate',msg:'Eislaufen auf dem Eisfeld! ⛸️'}],
+  veh:[{t:'pflug',road:'hwy66',f:.3},{t:'van',road:'main1',f:.6},{t:'moto',road:'nring',f:.4},{t:'pflug',road:'main2',f:.5}],
+  traffic:[{t:'pflug',n:2,spd:78},{t:'van',n:2,spd:82},{t:'moto',n:1,spd:96}],
+  ponds:[{x:1750,y:2080,rx:200,ry:90}],decor:{snowmen:10,benches:0}})
+});
+/* Nordpol bleibt das Finale: ans Ende schieben */
+CITIES.push(CITIES.splice(CITIES.findIndex(c=>c.id==='nordpol'),1)[0]);
+
 /* ===== world.js: Welt aus Stadt-Beschreibung erzeugen ===== */
 const ACT_LABEL={bull:'Bullenreiten 🐂',auction:'Auktion 🔨',priv:'Geschenk übergeben 🎁',station:'Fahrkarte 🎫',airport:'Einchecken 🧳',stadium:'Stadion betreten 🏟️',veg:'Gemüse kaufen 🥕',eat:'Essen 🍴',photo:'Foto 📸',bells:'Glocken 🔔',turbo:'Einkaufen 🛒',slot:'Glücksrad 🎰',ride:'Fahren 🎠',slide:'Rutschen 🛝',pack:'Packen 🎁',feed:'Füttern 🥕',post:'Wunschzettel 💌',meal:'Einkehren 🍽️',bake:'Backen 🍪',home:'Hallo 🎄',talk:'Sprechen 💬',skate:'Eislaufen ⛸️'};
 const DIRS=['Osten','Südosten','Süden','Südwesten','Westen','Nordwesten','Norden','Nordosten'];
@@ -3161,7 +3584,7 @@ function buildWorld(lv){
   {far:1,k:'station',n:'Bahnhof',x:WW*.5,y:WH*.72,w:240,h:124,z:40,act:'station',cr:'small',fit:1,lit:1},
   {far:1,k:'airport',n:'Flughafen',x:WW*.74,y:WH*.26,w:380,h:156,z:60,act:'airport',cr:'small',fit:1,lit:1},
   {far:1,k:'stadium',n:'Santa-Stadion',x:WW*.24,y:WH*.74,w:290,h:200,z:50,act:'stadium',cr:'small',fit:1,lit:1},
-  {far:1,k:'veg',n:'Wochenmarkt',x:WW*.3,y:WH*.3,w:230,h:78,z:34,act:'veg',cr:'none',fit:1}]);
+  {far:1,k:'veg',n:'Wochenmarkt',x:WW*.3,y:WH*.3,w:230,h:78,z:34,act:'veg',cr:'none',fit:1}].filter(L=>!(sp.noStd||[]).includes(L.k)));
  // Wahrzeichen
  for(const L of sp.lands){
   const b={x:L.x-L.w/2,y:L.y-L.h/2,w:L.w,h:L.h,z:L.z||40,paint:L.k,name:L.n,act:L.act||null,msg:L.msg||null,cd:0,lit:w.night||L.lit,seed:Math.floor(R()*9999),dyn:!!L.dyn,rr:L.rr,R:L.R,sc:L.sc,col:L.col,pair:L.pair,span:L.span,dir:L.dir,wings:L.wings,gold:L.gold,glass:L.glass,pod:L.pod,n:L.nn,water:L.water,jet:L.jet,photo:L.photo,pairY:L.pairY,style:L.style,fit:L.fit,ground:L.ground,pal:L.pal,dx:null,solid:L.solid!==false};
@@ -3308,7 +3731,7 @@ function roadPointNear(ax,ay,rad,minr){
 function roadByIdAt(id,f){const r=W.roads.find(r=>r.id===id)||W.roads[0],s=r.smp[Math.floor(clamp(f,0,.999)*r.smp.length)],nx=s.ux!=null?s.ux:1,ny=s.uy!=null?s.uy:0;return{x:s.x,y:s.y,ang:Math.atan2(ny,nx)};}
 
 /* ===== advent.js: Adventskalender (ab 11 Uhr deutscher Zeit) + Spitznamenfilter ===== */
-const ADV_DAYS={berlin:2,london:4,paris:6,newyork:8,vegas:11,texas:13,tropen:15,australien:17,amazonas:19,venedig:21,nordpol:24};
+const ADV_DAYS={berlin:2,london:3,paris:5,newyork:6,vegas:8,texas:9,tropen:10,australien:12,amazonas:13,venedig:15,tokio:16,peking:17,dubai:18,aegypten:20,namibia:21,antarktis:23,nordpol:24};
 const ADV_TAGP=(location.search.match(/[?&]tag=(\d+)/)||[])[1];
 const ADV={off:0,ok:false};
 /* Serverzeit aus dem HTTP-Date-Header der eigenen Seite (Kinder können die Handy-Uhr nicht vorstellen); sonst Geräteuhr */
@@ -3370,7 +3793,7 @@ function safeName(s,def){s=String(s==null?'':s).trim().slice(0,12);return nameBa
 advSync();document.addEventListener('visibilitychange',()=>{if(!document.hidden){advSync();try{renderMenu();}catch(e){}}});
 
 /* ===== ui2.js: Weltkarte, Türchen-Streifen, Neu-Land-Animation, Vorspann ===== */
-const MAPPOS={zenting:[62,38],berlin:[66,22],london:[48,22],paris:[44,38],newyork:[14,24],vegas:[13,43],texas:[34,51],tropen:[27,67],australien:[80,78],amazonas:[31,87],venedig:[80,38],nordpol:[57,6]};
+const MAPPOS={zenting:[62,38],berlin:[66,22],london:[48,22],paris:[44,38],newyork:[14,24],vegas:[13,43],texas:[34,51],tropen:[27,67],australien:[80,78],amazonas:[31,87],venedig:[80,38],nordpol:[57,6],tokio:[90,36],peking:[80,28],dubai:[68,50],aegypten:[56,52],namibia:[52,74],antarktis:[50,94]};
 const MAPSVG='<svg viewBox="0 0 100 125" preserveAspectRatio="none"><defs><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#cfe4ff" stop-opacity=".16"/></linearGradient></defs>'
 +'<g fill="url(#sn)" stroke="#fff" stroke-opacity=".35" stroke-width=".5" stroke-linejoin="round">'
 +'<path d="M3 20 L11 12 L24 10 L37 14 L42 25 L37 34 L34 45 L27 54 L21 60 L15 52 L9 42 L5 31Z"/>'
@@ -3554,7 +3977,7 @@ const GLAND=[
 /* Antarktis */[[-180,-72],[-150,-75],[-120,-73],[-90,-72],[-60,-66],[-58,-63],[-50,-72],[-30,-72],[0,-70],[30,-69],[60,-67],[90,-66],[120,-66],[150,-69],[180,-71],[180,-90],[-180,-90]]];
 const GWATER=[[[28,41.5],[28,44],[30,46],[33,46],[36,45],[40,43],[41,41],[35,42],[31,41]],[[47,37],[54,37],[54,44],[50,46],[47,43]]];
 /* Anzeige-Koordinaten [Breite, Länge]; Europa etwas auseinandergezogen, damit man die Pins treffen kann */
-const GPOS={zenting:[48,11.5],berlin:[54.5,14.5],london:[52,-3],paris:[46.5,0],venedig:[41,17],newyork:[41,-74],vegas:[36,-115],texas:[31,-99],tropen:[24,-77],amazonas:[-3,-60],australien:[-25,134],nordpol:[83,10]};
+const GPOS={zenting:[48,11.5],berlin:[54.5,14.5],london:[52,-3],paris:[46.5,0],venedig:[41,17],newyork:[41,-74],vegas:[36,-115],texas:[31,-99],tropen:[24,-77],amazonas:[-3,-60],australien:[-25,134],nordpol:[83,10],tokio:[35.7,139.7],peking:[39.9,116.4],dubai:[25.2,55.3],aegypten:[29.9,31.1],namibia:[-24.7,15.3],antarktis:[-77,0]};
 const GL={ok:false,a:0,b:0,ta:0,tb:0,drag:null,lastSel:-1,btn:{}};
 function gVec(lat,lon,r){const th=(90-lat)*Math.PI/180,ph=(lon+180)*Math.PI/180;return new THREE.Vector3(-Math.cos(ph)*Math.sin(th)*r,Math.cos(th)*r,Math.sin(ph)*Math.sin(th)*r);}
 function gTex(){
@@ -4733,6 +5156,12 @@ function fp3Theme(id,dark){fp3Trop=(id==='tropen'||id==='australien'||id==='amaz
  else if(id==='amazonas'){Object.assign(T,{ground:'#4f8a45',sky:['#5aa8c8','#cfe6d0'],fog:'#a9c9a0',houses:'gable',cols:['#a8794a','#8a6238','#b98d5a'],roof:'#c9a44a'});}
  else if(id==='texas'){Object.assign(T,{ground:'#cdb07c',sky:['#4f94dc','#f3d9b0'],fog:'#ecd2a8',houses:'gable',cols:['#b77a4b','#8a5a3a','#c9935a','#a8683a'],cactus:1,mesa:1,sand:1,roof:'#f1ece2'});}
  else if(id==='vegas'){Object.assign(T,{ground:'#e6e2f0',sky:['#2a2f6a','#7a5fa8'],fog:'#6b5a98',houses:'neon',cols:['#ff4fa0','#37d8ff','#ffd24a','#8f5fff','#4dff9a']});}
+ else if(id==='tokio'){Object.assign(T,{ground:'#cfd3dc',sky:['#5a7fb0','#d6dce8'],fog:'#c8d0de',houses:'gable',cols:['#f1e6d0','#e6d8bc','#ddd0b4'],roof:'#3a4452'});}
+ else if(id==='peking'){Object.assign(T,{ground:'#d9d2c4',sky:['#7f8fa8','#e4dccb'],fog:'#d8d0c0',houses:'gable',cols:['#b5302a','#a62a24','#c23d30'],roof:'#d9a82a'});}
+ else if(id==='dubai'){Object.assign(T,{ground:'#ecd9a8',sky:['#4aa0e8','#f6e6c0'],fog:'#efe0b8',houses:'tall',cols:['#f4ead6','#e3ebf0','#e8d8b8'],sand:1});}
+ else if(id==='aegypten'){Object.assign(T,{ground:'#e6cf9f',sky:['#4a9ae0','#f6e2b8'],fog:'#efd9a8',houses:'gable',cols:['#e6cf9f','#d9bd88','#ecd9ae'],sand:1,mesa:1,roof:'#c9ab72'});}
+ else if(id==='namibia'){Object.assign(T,{ground:'#d9b27a',sky:['#4a96d8','#f1d8a8'],fog:'#e8cf9c',houses:'gable',cols:['#d9b48a','#c9996a','#e8c9a0'],sand:1,mesa:1,roof:'#a8823a'});}
+ else if(id==='antarktis'){Object.assign(T,{ground:'#eef5fb',sky:['#3f7fd0','#d8ebfb'],fog:'#dcebf8',houses:'igloo',cols:['#e8662a','#2a6fb8','#e8b02a']});}
  else if(id==='nordpol'){Object.assign(T,{ground:'#e1efff',sky:['#3f7fd0','#cfe4fb'],fog:'#cfe2f8',houses:'igloo',cols:['#eaf4ff']});}
  else if(id==='newyork'||id==='berlin'){Object.assign(T,{houses:'tall',cols:['#9a8a7a','#b8a58f','#7c8696','#a56a55','#8f9aa8']});}
  else if(id==='london'){Object.assign(T,{houses:'tall',cols:['#a5624a','#b87a58','#8c5640','#9d6a52']});}
@@ -6271,6 +6700,7 @@ function trainSnd(T,dt){
 }
 function trainOnStop(T){T.state='stop';T.v=0;T.dw=T.rider?3:11;toast('🚉 Der Weihnachtszug hält am Bahnhof – Einsteigen möglich!',3200);noise(1.1,.22*tFar(T),2800,0,'highpass');tHorn(tFar(T)*.6);}
 function trainUpdate(dt){
+ if(W.sp&&(W.sp.noStd||[]).includes('station'))return;
  if(!G.train)trainInit();const T=G.train;
  const hx=T.sx+T.dir*TRL/2;
  if(T.state==='idle'){T.next-=dt;if(T.next<=0){T.dir=Math.random()<.5?1:-1;T.x=T.dir>0?T.x0-TRL-60:T.x1+TRL+60;T.v=0;T.state='in';T.warned=false;trainAnnounce(T);T.next=0;}}
@@ -6914,7 +7344,7 @@ function drawPipe(h,tm){
  ctx.restore();
 }
 /* ===================== Belohnungssequenz ===================== */
-const TEASE={berlin:'Dort wartet das Brandenburger Tor, der Fernsehturm und knatternde Trabis!',london:'Big Ben, rote Doppeldecker und ein Hauch von Nebel …',paris:'Eiffelturm, Croissants und Lichterglanz an der Seine!',newyork:'Wolkenkratzer, gelbe Taxis und die Eisbahn am Rockefeller Center!',vegas:'Neonlichter, ein Glücksrad und ein Eiffelturm mitten in der Wüste!',texas:'Kakteen, ein Saloon und das Alamo – Howdy, Partner!',tropen:'Palmen, Strand, ein Vulkan und bunte Papageien – Aloha!',australien:'Opernhaus, Uluru und hüpfende Kängurus – G\'day, Kumpel!',amazonas:'Dschungel, Baumhäuser, freche Affen und ein Wasserfall!',venedig:'Kanäle, Gondeln und Geschenke, die nur per Boot ankommen – Buon Natale!',nordpol:'Endlich zu Hause bei Santa bei Santa – mit Nordlicht und Lebkuchen!'};
+const TEASE={berlin:'Dort wartet das Brandenburger Tor, der Fernsehturm und knatternde Trabis!',london:'Big Ben, rote Doppeldecker und ein Hauch von Nebel …',paris:'Eiffelturm, Croissants und Lichterglanz an der Seine!',newyork:'Wolkenkratzer, gelbe Taxis und die Eisbahn am Rockefeller Center!',vegas:'Neonlichter, ein Glücksrad und ein Eiffelturm mitten in der Wüste!',texas:'Kakteen, ein Saloon und das Alamo – Howdy, Partner!',tropen:'Palmen, Strand, ein Vulkan und bunte Papageien – Aloha!',australien:'Opernhaus, Uluru und hüpfende Kängurus – G\'day, Kumpel!',tokio:'Tokyo Tower, Kirschblüten und Ramen – Konnichiwa!',peking:'Die Verbotene Stadt, die Große Mauer und tapsige Pandas!',dubai:'Der höchste Turm der Welt, goldene Wüste und Kamele!',aegypten:'Pyramiden, die Sphinx und ein Basar voller Düfte!',namibia:'Elefanten, Giraffen und Löwen in der weiten Savanne!',antarktis:'Pinguine, Eisberge und eine Forschungsstation im ewigen Eis!',amazonas:'Dschungel, Baumhäuser, freche Affen und ein Wasserfall!',venedig:'Kanäle, Gondeln und Geschenke, die nur per Boot ankommen – Buon Natale!',nordpol:'Endlich zu Hause bei Santa bei Santa – mit Nordlicht und Lebkuchen!'};
 const rw=$('rw'),rg=rw.getContext('2d');let RW=null;
 function skyline(g,id,W_,H_,rise,t,dark){
  const base=H_*.86,k=Math.min(1,rise),up=(1-k)*H_*.5,sc=H_/480;
@@ -7550,6 +7980,12 @@ const STK=[
  {id:'c_tropen',e:'🌴',n:'Palmen-Kranz',h:'Schließe die Tropeninsel ab.',t:2},
  {id:'c_australien',e:'🦘',n:'Känguru-Hüpfer',h:'Schließe Australien ab.',t:2},
  {id:'c_amazonas',e:'🐒',n:'Dschungel-König',h:'Schließe den Amazonas ab.',t:2},
+ {id:'c_tokio',e:'🌸',n:'Kirschblüte',h:'Schließe Tokio ab.',t:2},
+ {id:'c_peking',e:'🐼',n:'Pandabär',h:'Schließe Peking ab.',t:2},
+ {id:'c_dubai',e:'🏙️',n:'Goldener Turm',h:'Schließe Dubai ab.',t:2},
+ {id:'c_aegypten',e:'🔺',n:'Pharaonenmaske',h:'Schließe Ägypten ab.',t:2},
+ {id:'c_namibia',e:'🦒',n:'Safari-Giraffe',h:'Schließe Namibia ab.',t:2},
+ {id:'c_antarktis',e:'🐧',n:'Pinguin-Freund',h:'Schließe die Antarktis ab.',t:2},
  {id:'c_nordpol',e:'🌌',n:'Nordlicht',h:'Schließe den Nordpol ab.',t:2},
  {id:'animal',e:'🐾',n:'Tierfreund',h:'Scheuche 10 Tiere auf.',t:1},
  {id:'fly',e:'🦌',n:'Fliegendes Rentier',h:'Flieg mit dem Schlitten und lande wieder.',t:1},
