@@ -140,6 +140,17 @@ input{width:100%;max-width:280px;padding:10px 12px;border-radius:12px;border:0;f
 #intro #introGate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(#16305c,#050b1c);z-index:1;text-align:center;padding:20px}
 #intro #introGate .big{margin:0;animation:glow 2s infinite}
 @media (min-width:700px){.secmap{grid-row:span 2}}
+
+.wmap.gl{aspect-ratio:1/1;background:radial-gradient(120% 100% at 50% 40%,#17356b,#0a1633 70%,#050b1c);touch-action:pan-y}
+.wmap.gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gpin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;min-width:36px;padding:3px 4px 2px;border-radius:14px;background:rgba(10,24,52,.72);border:2px solid rgba(255,255,255,.4);line-height:1.05;box-shadow:0 3px 8px rgba(0,0,0,.5);z-index:2;white-space:nowrap}
+.gpin b{font-size:20px;display:block}.gpin span,.gpin small{display:none;font-size:10px;font-weight:700}.gpin.sel span,.gpin.sel small,.gpin.lock small{display:block}.gpin small{font-size:9px;opacity:.9}.gpin .st{color:#ffd54a;letter-spacing:-1px}
+.gpin.lock{background:rgba(10,20,45,.7);border-style:dashed;filter:grayscale(.55)}
+.gpin.sel{border-color:#ffd54a;background:rgba(80,60,0,.78);z-index:4;box-shadow:0 0 0 3px #ffd54a66,0 4px 12px rgba(0,0,0,.6)}
+.gpin.new{animation:pulse 1.1s ease-in-out infinite}
+.gpin .sl{position:absolute;top:-19px;font-style:normal;font-size:18px;animation:bob 1.2s ease-in-out infinite}
+.garr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;border-radius:14px;background:rgba(10,24,52,.6);font-size:34px;line-height:1;z-index:5;color:#fff}
+.garr.l{left:4px}.garr.r{right:4px}
 </style>
 </head>
 <body>
@@ -192,7 +203,7 @@ input{width:100%;max-width:280px;padding:10px 12px;border-radius:12px;border:0;f
 <path d="M146 118 Q158 112 164 100" fill="none" stroke="#ffd54a" stroke-width="2" stroke-linecap="round"/>
 <path d="M164 100 l1.8 -4.6 l1.8 4.6 l4.6 1.8 l-4.6 1.8 l-1.8 4.6 l-1.8 -4.6 l-4.6 -1.8z" fill="url(#lg)"/>
 </svg>
-<div class="lt"><small>SANTA</small><h1><span class="logo">Bling Bling</span></h1><div class="tag">Die wilde Bescherung</div><div class="sub">v1.42 · <span id="ncity">12</span> Städte · bring alle Geschenke zu den Kindern!</div></div></div>
+<div class="lt"><small>SANTA</small><h1><span class="logo">Bling Bling</span></h1><div class="tag">Die wilde Bescherung</div><div class="sub">v1.43 · <span id="ncity">12</span> Städte · bring alle Geschenke zu den Kindern!</div></div></div>
   <div class="cols">
    <section class="sec secmap"><h3><i>1</i> Wohin geht's?</h3>
      <button class="advstrip" id="advBtn" type="button"><div class="adays" id="adays"></div><span id="advtxt"></span></button>
@@ -3370,8 +3381,8 @@ const MAPSVG='<svg viewBox="0 0 100 125" preserveAspectRatio="none"><defs><linea
 +'<path d="M26 0 H74 L70 6 Q50 11 30 6Z" fill="#fff" fill-opacity=".38"/></g>'
 +'<g fill="#fff" opacity=".7"><circle cx="8" cy="8" r=".6"/><circle cx="90" cy="6" r=".5"/><circle cx="70" cy="104" r=".6"/><circle cx="12" cy="116" r=".5"/><circle cx="92" cy="112" r=".6"/><circle cx="50" cy="118" r=".5"/></g></svg>'
 +'<span class="deco" style="left:55%;top:66%">🦁</span><span class="deco" style="left:52%;top:82%">🐘</span><span class="deco" style="left:88%;top:60%">🐧</span><span class="deco" style="left:8%;top:94%">🐋</span><span class="deco" style="left:92%;top:96%">🦈</span>';
-function mapDraw(){
- const lv=$('levels');if(!lv)return;
+function mapDrawFlat(){
+ const lv=$('levels');if(!lv)return;lv.classList.remove('gl');
  lv.innerHTML=MAPSVG;
  const nw=advNewIds();
  CITIES.forEach((c,i)=>{
@@ -3523,6 +3534,137 @@ setTimeout(()=>{
  const ib=$('introBtn');if(ib)ib.onclick=()=>introPlay(true);
  if(force||auto)introPlay(false);else{try{advAnnounce();}catch(e){}}
 },0);
+
+/* ===== globe.js: 3D-Globus als Städte-Auswahl (Three.js) ===== */
+const GLAND=[
+/* Nordamerika */[[-168,66],[-162,70],[-156,71],[-141,70],[-128,70],[-115,68],[-100,68],[-95,72],[-87,70],[-82,67],[-88,64],[-94,61],[-93,57],[-87,55],[-82,52],[-79,52],[-79,57],[-78,62],[-72,62],[-65,60],[-61,56],[-56,52],[-60,47],[-66,45],[-70,43],[-74,40],[-76,37],[-76,35],[-81,31],[-80,26],[-82,27],[-83,30],[-88,30],[-90,29],[-94,29],[-97,26],[-97,22],[-95,19],[-91,19],[-90,21],[-87,21],[-88,16],[-84,15],[-83,10],[-80,9],[-77,8],[-80,7],[-83,8],[-86,11],[-88,13],[-92,15],[-96,16],[-100,17],[-105,20],[-109,25],[-113,31],[-115,30],[-112,25],[-110,23],[-112,26],[-114,30],[-117,32],[-121,35],[-124,40],[-124,46],[-125,49],[-130,54],[-135,58],[-140,60],[-148,60],[-152,58],[-158,56],[-163,55],[-160,59],[-165,62]],
+/* Grönland */[[-73,78],[-60,82],[-30,83],[-20,80],[-18,74],[-22,70],[-33,68],[-42,60],[-48,61],[-53,66],[-56,70],[-60,76]],
+/* Baffin */[[-80,73],[-68,70],[-62,66],[-70,63],[-78,65],[-90,70]],
+/* Victoria */[[-118,72],[-105,73],[-102,69],[-115,69]],
+/* Südamerika */[[-77,8],[-72,12],[-65,10],[-60,8],[-52,5],[-50,0],[-45,-2],[-38,-4],[-35,-7],[-37,-12],[-39,-18],[-41,-22],[-45,-24],[-49,-28],[-53,-34],[-58,-35],[-57,-38],[-62,-39],[-65,-42],[-67,-46],[-66,-50],[-69,-52],[-72,-54],[-74,-50],[-74,-42],[-72,-35],[-71,-28],[-70,-18],[-76,-14],[-80,-6],[-81,-2],[-80,2],[-77,5]],
+/* Kuba */[[-85,22],[-80,23],[-74,20],[-78,20]],/* Hispaniola */[[-74,19],[-69,19],[-69,18],[-74,18]],
+/* Afrika */[[-17,21],[-16,15],[-17,13],[-13,9],[-8,5],[-3,5],[2,6],[5,4],[9,4],[10,-1],[12,-6],[13,-12],[12,-17],[15,-23],[17,-30],[19,-34],[25,-34],[31,-30],[33,-25],[35,-20],[40,-15],[40,-10],[39,-5],[42,0],[47,5],[51,11],[43,12],[39,16],[37,21],[34,27],[32,31],[25,32],[20,31],[11,33],[10,37],[0,36],[-6,35],[-9,31],[-13,28]],
+/* Madagaskar */[[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]],
+/* Eurasien */[[-9,37],[-9,43],[-2,43.5],[-1,46],[-4,48],[2,51],[5,53],[8,54],[8,57],[10,57],[11,54],[14,54],[19,54.5],[21,57],[24,59],[30,60],[23,60],[21,63],[25,65],[22,66],[17,62],[19,60],[16,56],[13,56],[11,59],[6,58],[5,62],[14,67],[20,70],[30,71],[40,67],[44,68],[54,69],[68,69],[70,73],[80,73],[90,76],[105,78],[113,74],[128,72],[140,72],[160,70],[170,70],[180,69],[180,65],[178,62],[170,60],[163,60],[160,54],[156,51],[156,57],[150,59],[142,59],[135,55],[141,52],[140,48],[135,43],[131,42],[129,40],[129,35],[126,35],[126,38],[125,40],[121,40],[122,37],[119,35],[121,32],[122,30],[120,25],[116,23],[110,21],[108,21],[106,19],[109,14],[107,10],[105,9],[103,10],[100,13],[99,10],[101,6],[103,2],[101,3],[98,8],[98,16],[94,17],[91,22],[87,21],[80,15],[78,8],[77,9],[73,16],[72,21],[69,22],[67,25],[62,25],[57,26],[56,27],[52,28],[49,30],[48,29],[50,26],[52,24],[56,26],[59,22],[55,17],[52,16],[44,12],[43,14],[40,21],[35,28],[34,31],[36,36],[30,36],[27,37],[26,40],[23,40],[23,37],[21,38],[19,41],[16,42],[13,45],[12,44],[16,41],[18,40],[16,38],[15,40],[12,42],[10,44],[7,44],[3,43],[0,39],[-2,37],[-5,36]],
+/* Großbritannien */[[-5,50],[1,51],[2,53],[-1,55],[-2,57],[-5,58],[-6,56],[-3,54],[-5,52],[-4,51]],/* Irland */[[-10,52],[-6,52],[-6,55],[-9,54]],/* Island */[[-24,65],[-14,64],[-14,66],[-22,66]],
+/* Japan */[[131,34],[135,34.5],[140,35],[141,38],[142,41],[140,41],[139,38],[136,37],[133,35.5]],[[140,42],[142,43],[145,43],[142,45]],
+/* Indonesien/Neuguinea */[[95,5],[98,4],[105,-4],[103,-5],[98,0]],[[109,1],[112,3],[117,6],[119,1],[116,-4],[111,-3]],[[105,-6],[114,-8],[114,-7],[106,-6]],[[131,-1],[141,-3],[150,-10],[142,-9],[138,-8]],
+/* Australien */[[114,-22],[122,-18],[129,-15],[136,-12],[137,-16],[141,-17],[142,-11],[146,-19],[153,-25],[153,-30],[150,-37],[146,-39],[140,-38],[135,-34],[131,-31],[124,-33],[116,-35],[115,-31]],
+/* Neuseeland */[[172,-35],[178,-38],[175,-41],[172,-41]],[[172,-41],[174,-42],[170,-46],[167,-46]],
+/* Antarktis */[[-180,-72],[-150,-75],[-120,-73],[-90,-72],[-60,-66],[-58,-63],[-50,-72],[-30,-72],[0,-70],[30,-69],[60,-67],[90,-66],[120,-66],[150,-69],[180,-71],[180,-90],[-180,-90]]];
+const GWATER=[[[28,41.5],[28,44],[30,46],[33,46],[36,45],[40,43],[41,41],[35,42],[31,41]],[[47,37],[54,37],[54,44],[50,46],[47,43]]];
+/* Anzeige-Koordinaten [Breite, Länge]; Europa etwas auseinandergezogen, damit man die Pins treffen kann */
+const GPOS={zenting:[48,11.5],berlin:[54.5,14.5],london:[52,-3],paris:[46.5,0],venedig:[41,17],newyork:[41,-74],vegas:[36,-115],texas:[31,-99],tropen:[24,-77],amazonas:[-3,-60],australien:[-25,134],nordpol:[83,10]};
+const GL={ok:false,a:0,b:0,ta:0,tb:0,drag:null,lastSel:-1,btn:{}};
+function gVec(lat,lon,r){const th=(90-lat)*Math.PI/180,ph=(lon+180)*Math.PI/180;return new THREE.Vector3(-Math.cos(ph)*Math.sin(th)*r,Math.cos(th)*r,Math.sin(ph)*Math.sin(th)*r);}
+function gTex(){
+ const W=2048,H=1024,X=lo=>(lo+180)/360*W,Y=la=>(90-la)/180*H;
+ const path=(c,list)=>{c.beginPath();for(const pl of list){const n=pl.length,P=i=>pl[(i+n)%n],mx=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m0=mx(P(0),P(1));c.moveTo(X(m0[0]),Y(m0[1]));for(let i=1;i<=n;i++){const q=P(i),m=mx(q,P(i+1));c.quadraticCurveTo(X(q[0]),Y(q[1]),X(m[0]),Y(m[1]));}c.closePath();}};
+ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+ const col=mk(W,H),c=col.getContext('2d');
+ const og=c.createLinearGradient(0,0,0,H);og.addColorStop(0,'#cfe7ff');og.addColorStop(.12,'#4d93d8');og.addColorStop(.5,'#1f68b4');og.addColorStop(.88,'#4d93d8');og.addColorStop(1,'#cfe7ff');c.fillStyle=og;c.fillRect(0,0,W,H);
+ /* flaches Wasser an den Küsten */
+ c.lineJoin='round';path(c,GLAND);c.strokeStyle='rgba(70,150,215,.55)';c.lineWidth=16;c.stroke();c.strokeStyle='rgba(100,180,230,.5)';c.lineWidth=8;c.stroke();
+ for(const wl of GWATER){path(c,[wl]);c.fillStyle='#2a78c4';c.fill();}
+ /* Land: Farbe nach Breite (Tropen grün, Norden weiß verschneit) */
+ c.save();path(c,GLAND);c.clip();
+ const lg=c.createLinearGradient(0,0,0,H);[[0,'#f4f9ff'],[.09,'#eaf3f8'],[.16,'#b5d9bf'],[.23,'#86c493'],[.33,'#62b274'],[.45,'#4aa86a'],[.5,'#3d9a5e'],[.58,'#5bb26b'],[.68,'#79bf7c'],[.78,'#a8d3b0'],[.86,'#e8f1f4'],[1,'#ffffff']].forEach(s=>lg.addColorStop(s[0],s[1]));
+ c.fillStyle=lg;c.fillRect(0,0,W,H);
+ /* Wüstenflecken: Sahara, Arabien, Outback, Südwesten USA */
+ [[15,25,26,12],[45,25,16,10],[134,-25,16,9],[-110,34,10,6],[100,42,14,6]].forEach(d=>{const g=c.createRadialGradient(X(d[0]),Y(d[1]),2,X(d[0]),Y(d[1]),d[2]*W/360);g.addColorStop(0,'rgba(226,196,130,.75)');g.addColorStop(1,'rgba(226,196,130,0)');c.fillStyle=g;c.save();c.translate(X(d[0]),Y(d[1]));c.scale(1,d[3]/d[2]);c.translate(-X(d[0]),-Y(d[1]));c.fillRect(X(d[0])-d[2]*W/360,Y(d[1])-d[2]*W/360,d[2]*W/180,d[2]*W/180);c.restore();});
+ /* Wälder / Schnee-Sprenkel */
+ let sd=11;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+ for(let i=0;i<5000;i++){const x=rn()*W,y=rn()*H,la=90-y/H*180;c.fillStyle=Math.abs(la)>50?'rgba(255,255,255,.14)':(Math.abs(la)<25?'rgba(30,110,60,.10)':'rgba(40,120,70,.08)');c.beginPath();c.arc(x,y,1.5+rn()*3.5,0,6.3);c.fill();}
+ c.restore();
+ path(c,GLAND);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2.2;c.stroke();
+ /* Meereis am Nordpol */
+ const ic=c.createLinearGradient(0,0,0,H*.1);ic.addColorStop(0,'#fff');ic.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=ic;c.fillRect(0,0,W,H*.1);
+ /* Höhenkarte (Relief) und Glanzkarte (Meer glänzt) */
+ const hm=mk(W/2,H/2),h=hm.getContext('2d'),sm=mk(W/2,H/2),s=sm.getContext('2d');
+ h.fillStyle='#000';h.fillRect(0,0,W/2,H/2);s.fillStyle='#fff';s.fillRect(0,0,W/2,H/2);
+ h.scale(.5,.5);s.scale(.5,.5);path(h,GLAND);h.fillStyle='#bbb';h.fill();path(s,GLAND);s.fillStyle='#000';s.fill();
+ h.setTransform(1,0,0,1,0,0);
+ /* Wolken */
+ const cl=mk(1024,512),k=cl.getContext('2d');
+ for(let i=0;i<150;i++){const x=rn()*1024,y=(.12+rn()*.76)*512,r=8+rn()*24;for(const dx of[-1024,0,1024]){const g=k.createRadialGradient(x+dx,y,1,x+dx,y,r);g.addColorStop(0,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');k.fillStyle=g;k.beginPath();k.ellipse(x+dx,y,r*1.8,r*.7,0,0,6.3);k.fill();}}
+ const T=cv=>{const t=new THREE.CanvasTexture(cv);t.anisotropy=2;return t;};
+ const ct=T(col);ct.encoding=THREE.sRGBEncoding;return{col:ct,bump:T(hm),spec:T(sm),cloud:T(cl)};
+}
+function globeInit(){
+ const box=$('levels');if(!box||GL.ok||GL.fail)return;
+ try{
+  box.classList.add('gl');box.innerHTML='';
+  const cv=document.createElement('canvas');box.appendChild(cv);
+  const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.outputEncoding=THREE.sRGBEncoding;r.setClearColor(0,0);
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,0,3.0);
+  const grp=new THREE.Group();sc.add(grp);
+  const T=gTex();
+  const earth=new THREE.Mesh(new THREE.SphereGeometry(1,72,48),new THREE.MeshPhongMaterial({map:T.col,bumpMap:T.bump,bumpScale:.012,specularMap:T.spec,specular:new THREE.Color(0x3a5f8a),shininess:14}));
+  grp.add(earth);
+  const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.014,56,36),new THREE.MeshLambertMaterial({map:T.cloud,transparent:true,opacity:.55,depthWrite:false}));grp.add(clouds);
+  const atm=new THREE.Mesh(new THREE.SphereGeometry(1.13,56,36),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false,
+   vertexShader:'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+   fragmentShader:'varying vec3 vN;void main(){float i=pow(max(0.0,0.72-dot(vN,vec3(0.0,0.0,1.0))),3.0);gl_FragColor=vec4(0.45,0.72,1.0,1.0)*i*1.6;}'}));sc.add(atm);
+  sc.add(new THREE.AmbientLight(0xb4c6ec,.95));const sun=new THREE.DirectionalLight(0xfff2dd,.9);sun.position.set(-2.2,1.6,3);sc.add(sun);
+  /* Sterne */
+  const sp=[];for(let i=0;i<260;i++){const v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,-Math.random()*.6-.1).normalize().multiplyScalar(9);sp.push(v.x,v.y,v.z);}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.045,transparent:true,opacity:.85})));
+  /* Pins (3D) + Knöpfe (HTML) */
+  const pins={};
+  CITIES.forEach((c,i)=>{const p=GPOS[c.id]||[0,0],g=new THREE.Group(),v=gVec(p[0],p[1],1);
+   const cone=new THREE.Mesh(new THREE.ConeGeometry(.018,.08,10).rotateX(Math.PI/2),new THREE.MeshPhongMaterial({color:0xffd54a,emissive:0x553300}));cone.position.z=.04;
+   const ball=new THREE.Mesh(new THREE.SphereGeometry(.026,12,10),new THREE.MeshPhongMaterial({color:0xd62828,emissive:0x330000}));ball.position.z=.09;g.add(cone,ball);
+   g.position.copy(v);g.lookAt(v.clone().multiplyScalar(2));grp.add(g);pins[c.id]={g,ball,v};
+   const b=document.createElement('button');b.type='button';b.className='gpin';b.onclick=e=>{e.stopPropagation();sel.lv=i;renderMenu();};
+   box.appendChild(b);GL.btn[c.id]=b;});
+  const mkA=(t,d)=>{const b=document.createElement('button');b.type='button';b.className='garr '+(d<0?'l':'r');b.textContent=t;b.onclick=e=>{e.stopPropagation();sel.lv=(sel.lv+d+CITIES.length)%CITIES.length;renderMenu();};box.appendChild(b);};
+  mkA('‹',-1);mkA('›',1);
+  Object.assign(GL,{r,sc,cam,grp,pins,clouds,earth,box,cv,ok:true,t:performance.now(),sz:0});
+  /* Ziehen (nur waagerecht, damit senkrecht weiter gescrollt werden kann) */
+  box.style.touchAction='pan-y';
+  box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;GL.drag={x:e.clientX,a:GL.a,m:0};try{box.setPointerCapture(e.pointerId);}catch(x){}});
+  box.addEventListener('pointermove',e=>{const d=GL.drag;if(!d)return;const dx=e.clientX-d.x;d.m=Math.max(d.m,Math.abs(dx));GL.a=d.a+dx/Math.max(200,box.clientWidth)*2.4;GL.ta=GL.a;});
+  const up=()=>{GL.drag=null;};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  requestAnimationFrame(globeFrame);
+ }catch(e){GL.fail=true;GL.ok=false;try{console.warn('Globus nicht verfügbar',e);}catch(x){}}
+}
+function globeFocus(i){
+ const c=CITIES[i],p=GPOS[c.id];if(!p)return;const v=gVec(p[0],p[1],1);
+ GL.ta=Math.atan2(-v.x,v.z);GL.tb=Math.max(-1.25,Math.min(1.25,p[0]*Math.PI/180*.95));
+ /* kürzesten Drehweg nehmen */
+ let d=GL.ta-GL.a;d=Math.atan2(Math.sin(d),Math.cos(d));GL.ta=GL.a+d;
+}
+const v0z=id=>GL.pins[id].v.clone().applyMatrix4(GL.grp.matrixWorld).z;
+function globeFrame(now){
+ requestAnimationFrame(globeFrame);
+ if(!GL.ok)return;const m=$('menu');if(!m||m.hidden||document.hidden)return;
+ const dt=Math.min(.05,(now-GL.t)/1000);GL.t=now;
+ {const c=CITIES[sel.lv],p=c&&GPOS[c.id],eu=p&&p[0]>38&&p[0]<57&&p[1]>-8&&p[1]<20,tz=eu?2.55:3.0;GL.cam.position.z+=(tz-GL.cam.position.z)*(1-Math.exp(-dt*4));}
+ const w=GL.box.clientWidth,h=GL.box.clientHeight;if(w&&(GL.sz!==w+'x'+h)){GL.sz=w+'x'+h;GL.r.setSize(w,h,false);GL.cam.aspect=w/h;GL.cam.updateProjectionMatrix();}
+ if(!GL.drag){const k=1-Math.exp(-dt*5);GL.a+=(GL.ta-GL.a)*k;}
+ GL.b+=(GL.tb-GL.b)*(1-Math.exp(-dt*5));
+ GL.grp.rotation.set(GL.b,GL.a,0,'XYZ');GL.clouds.rotation.y+=dt*.012;
+ const t=now/1000,sl=sel.lv;
+ for(const id in GL.pins){const p=GL.pins[id];p.ball.scale.setScalar(CITIES[sl]&&CITIES[sl].id===id?1.5+.25*Math.sin(t*5):1);}
+ GL.r.render(GL.sc,GL.cam);
+ /* HTML-Knöpfe auf die Pins legen */
+ const R=GL.grp.matrixWorld,v=new THREE.Vector3();GL.grp.updateMatrixWorld(true);
+ for(const id in GL.pins){const b=GL.btn[id];v.copy(GL.pins[id].v).multiplyScalar(1.05).applyMatrix4(GL.grp.matrixWorld);
+  const vis=v.z>.5/GL.cam.position.z*1.0+.0&&v.z>0.5;
+  if(!vis){if(b.style.display!=='none')b.style.display='none';continue;}
+  b.style.display='';v.project(GL.cam);b.style.left=((v.x+1)/2*w)+'px';b.style.top=((1-v.y)/2*h-18)+'px';b.style.opacity=Math.min(1,(v0z(id)-.5)*6);}
+}
+function mapDraw(){
+ globeInit();
+ if(!GL.ok){mapDrawFlat();return;}
+ const nw=advNewIds();
+ CITIES.forEach((c,i)=>{const b=GL.btn[c.id],ok=unlocked(i),on=sel.lv===i;if(!b)return;
+  b.className='gpin'+(on?' sel':'')+(ok?'':' lock')+(ok&&nw.indexOf(c.id)>=0?' new':'');
+  const stars=STARS[c.id]?'★'.repeat(STARS[c.id]):'';
+  b.innerHTML=(on?'<em class="sl">🛷</em>':'')+'<b>'+(ok?c.icon:'🔒')+'</b><span>'+esc(c.name)+'</span>'+(ok?(stars?'<small class="st">'+stars+'</small>':''):'<small>'+(ADV_DAYS[c.id]||'')+'. Dez.</small>');});
+ if(GL.lastSel!==sel.lv){GL.lastSel=sel.lv;globeFocus(sel.lv);}
+}
+window.__gl=GL;window.__gtex=gTex;
 
 /* ===== game_a.js: Start, Eingabe, Aktionen, Update ===== */
 const mm=$('mm'),mx=mm.getContext('2d');
