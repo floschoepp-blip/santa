@@ -151,7 +151,7 @@ input{width:100%;max-width:280px;padding:10px 12px;border-radius:12px;border:0;f
 <path d="M146 118 Q158 112 164 100" fill="none" stroke="#ffd54a" stroke-width="2" stroke-linecap="round"/>
 <path d="M164 100 l1.8 -4.6 l1.8 4.6 l4.6 1.8 l-4.6 1.8 l-1.8 4.6 l-1.8 -4.6 l-4.6 -1.8z" fill="url(#lg)"/>
 </svg>
-<div class="lt"><small>SANTA</small><h1><span class="logo">Bling Bling</span></h1><div class="tag">Die wilde Bescherung</div><div class="sub">v1.40 · <span id="ncity">12</span> Städte · bring alle Geschenke zu den Kindern!</div></div></div>
+<div class="lt"><small>SANTA</small><h1><span class="logo">Bling Bling</span></h1><div class="tag">Die wilde Bescherung</div><div class="sub">v1.41 · <span id="ncity">12</span> Städte · bring alle Geschenke zu den Kindern!</div></div></div>
   <div class="cols">
    <section class="sec"><h3><i>1</i> Wer bist du? <em id="stot"></em></h3>
     <input id="name" maxlength="12" placeholder="Dein Name" autocomplete="off">
@@ -191,7 +191,7 @@ input{width:100%;max-width:280px;padding:10px 12px;border-radius:12px;border:0;f
       <li><b>Keine Werbung, kein Tracking, keine Analyse-Dienste</b> und keine Käufe im Spiel. Das Spiel lädt keine Schriften, Programme oder Bilder von fremden Servern nach.</li>
       <li><b>Nur auf dem Gerät gespeichert:</b> Spielstand, Sterne, Stickerbuch, Einstellungen, Name und Bestenlisten-Code (im Browserspeicher). Das lässt sich über die Browser-Einstellungen löschen.</li>
       <li><b>Online-Bestenliste (nur mit Code):</b> Wenn ein Code eingetragen ist, gehen nach einem Level Name, Punktzahl, Figur, Zeit, Code und Zeitpunkt an eine Datenbank (Google Firebase, Server in Europa). Dazu wird anonym eine zufällige Nutzer-Kennung angelegt, ohne Namen oder E-Mail. Ohne Code bleibt alles auf dem Gerät.</li>
-      <li><b>Fernseher-Modus:</b> Das Handy und der Fernseher verbinden sich über einen 4-stelligen Raumcode ebenfalls über Firebase. Übertragen werden Tasten-Eingaben und der Name. Diese Raum-Einträge werden derzeit nicht automatisch gelöscht.</li>
+      <li><b>Fernseher-Modus:</b> Das Handy und der Fernseher verbinden sich über einen 4-stelligen Raumcode ebenfalls über Firebase. Übertragen werden Tasten-Eingaben und der Name. Beim Schließen der Seite werden Raum und Namen gelöscht, und beim nächsten Start werden Reste der letzten Sitzung entfernt. Das klappt nur, wenn der Browser das Schließen meldet (z. B. nicht bei abgestürzten Geräten).</li>
       <li><b>Zeit:</b> Für den Adventskalender wird die aktuelle Uhrzeit vom Server geholt, von dem das Spiel kommt (GitHub Pages). Dabei fällt dort wie bei jedem Webseiten-Aufruf die IP-Adresse an.</li>
       <li>Namen werden mit einer Wortliste auf Beleidigungen, Schimpfwörter und Kontaktdaten (E-Mail, Telefonnummer, Internetadresse) geprüft und dann nicht übernommen. Das ist ein Hilfsmittel, aber keine Garantie. Bitte sprecht trotzdem mit euren Kindern darüber.</li>
     </ul>
@@ -7343,7 +7343,9 @@ function tvInit(){
  const CHS='ABCDEFGHJKLMNPQRSTUVWXYZ',mkCode=()=>{let s='';for(let i=0;i<4;i++)s+=CHS[Math.floor(Math.random()*CHS.length)];return s;};
  function openRoom(n){
   return token().then(a=>{const c=(n===0&&store.get('sbb-room',''))||mkCode();
-   return fetch(DB+'/rooms/'+c+'/host.json?auth='+a.tok,{method:'PUT',body:JSON.stringify({uid:a.uid,t:Date.now()})}).then(r=>{
+   /* Reste einer früheren Sitzung (Namen/Eingaben) vor dem Start entfernen */
+   const clean=n===0?fetch(DB+'/rooms/'+c+'/inputs.json?auth='+a.tok,{method:'DELETE'}).catch(()=>{}):Promise.resolve();
+   return clean.then(()=>fetch(DB+'/rooms/'+c+'/host.json?auth='+a.tok,{method:'PUT',body:JSON.stringify({uid:a.uid,t:Date.now()})})).then(r=>{
     if(r.ok){code=c;store.set('sbb-room',c);return c;}
     if(n>6)throw new Error('Kein freier Raum (Regeln prüfen)');return openRoom(n+1);});});
  }
@@ -7417,6 +7419,8 @@ function tvInit(){
   const s=JSON.stringify(st);if(s===lastSt)return;lastSt=s;
   token().then(a=>fetch(DB+'/rooms/'+code+'/host/st.json?auth='+a.tok,{method:'PUT',body:s})).catch(()=>{});
  },400);
+ // Beim Schließen der Seite den ganzen Raum löschen (Datensparsamkeit)
+ addEventListener('pagehide',()=>{try{if(code&&auth&&auth.tok)fetch(DB+'/rooms/'+code+'.json?auth='+auth.tok,{method:'DELETE',keepalive:true}).catch(()=>{});}catch(e){}});
  // Anzeige
  const css=document.createElement('style');
  css.textContent='#tvui{position:fixed;left:10px;bottom:10px;z-index:90;display:flex;gap:10px;align-items:center;background:rgba(10,24,52,.92);border:2px solid #ffd54a;border-radius:16px;padding:8px 12px;color:#fff;font-family:inherit}#tvui canvas{width:110px;height:110px;border-radius:8px;background:#fff}#tvui b{display:block;font-size:34px;letter-spacing:6px;color:#ffd54a;line-height:1.1}#tvui small{opacity:.8;font-size:12px}#tvui span{display:block;font-size:13px;margin-top:3px}#tvui em{display:block;font-style:normal;color:#ff9a9a;font-size:12px;margin-top:3px}#tvui.big{left:10px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;text-align:center;max-width:210px;padding:12px}#tvui.big canvas{width:170px;height:170px}#tvui.big b{font-size:44px;letter-spacing:8px}';

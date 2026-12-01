@@ -153,6 +153,7 @@ $('go').addEventListener('click',function(){
 $('x').addEventListener('click',function(){live=false;if(sock){try{sock.close()}catch(e){}}
  token().then(function(a){return fetch(DB+'/rooms/'+code+'/inputs/'+a.uid+'_'+pid+'.json?auth='+a.tok,{method:'DELETE'})}).catch(function(){});
  $('pad').hidden=true;$('conn').hidden=false;err('');});
+addEventListener('pagehide',function(){try{if(live&&code&&auth&&auth.tok)fetch(DB+'/rooms/'+code+'/inputs/'+auth.uid+'_'+pid+'.json?auth='+auth.tok,{method:'DELETE',keepalive:true}).catch(function(){});}catch(e){}});
 if(Q.get('c')&&$('nm').value)$('go').focus();
 })();
 </script></body></html>
