@@ -203,7 +203,7 @@ input{width:100%;max-width:280px;padding:10px 12px;border-radius:12px;border:0;f
 <path d="M146 118 Q158 112 164 100" fill="none" stroke="#ffd54a" stroke-width="2" stroke-linecap="round"/>
 <path d="M164 100 l1.8 -4.6 l1.8 4.6 l4.6 1.8 l-4.6 1.8 l-1.8 4.6 l-1.8 -4.6 l-4.6 -1.8z" fill="url(#lg)"/>
 </svg>
-<div class="lt"><small>SANTA</small><h1><span class="logo">Bling Bling</span></h1><div class="tag">Die wilde Bescherung</div><div class="sub">v1.44 · <span id="ncity">12</span> Städte · bring alle Geschenke zu den Kindern!</div></div></div>
+<div class="lt"><small>SANTA</small><h1><span class="logo">Bling Bling</span></h1><div class="tag">Die wilde Bescherung</div><div class="sub">v1.45 · <span id="ncity">12</span> Städte · bring alle Geschenke zu den Kindern!</div></div></div>
   <div class="cols">
    <section class="sec secmap"><h3><i>1</i> Wohin geht's?</h3>
      <button class="advstrip" id="advBtn" type="button"><div class="adays" id="adays"></div><span id="advtxt"></span></button>
@@ -3394,7 +3394,7 @@ CITIES.push({weather:'rain',id:'tokio',name:'Tokio',icon:'🗼',blurb:'Tokyo Tow
  stands:[{n:'Ramen',e:'🍜',c:'#c0502a',gain:50,turbo:0,msg:'Heiß und herzhaft!'},{n:'Sushi',e:'🍣',c:'#e8603a',gain:40,turbo:4,msg:'Frisch gerollt!'},{n:'Onigiri',e:'🍙',c:'#6a8a6a',gain:35,turbo:6,msg:'Reisbällchen zum Mitnehmen!'},{n:'Dango',e:'🍡',c:'#f4a0b8',gain:25,turbo:10,msg:'Süß und klebrig!'},{n:'Matcha-Tee',e:'🍵',c:'#5a9a4a',gain:30,turbo:8,msg:'Grün und belebend!'},{n:'Taiyaki',e:'🐟',c:'#d9a050',gain:40,turbo:0,msg:'Fisch-Waffel mit Füllung!'}],
  names:['Haru','Sakura','Yuki','Ren','Mei','Kenji','Aiko','Taro','Hana','Sora','Mio','Daiki'],
  build:mkWorld({pal:'tokyo',edge:'sakura',trees:{n:170,kinds:['sakura','sakura','conifer','conifer','sakura'],r:[10,15]},
-  bonus:['taxi','van','moto','bus'],
+  bonus:['taxi','van','bus','auto'],
   lands:[
    PH('torii','Torii-Tor',420,1130,100,24,56,'Das große rote Torii-Tor! Foto 📸'),
    {k:'mshop',n:'Ramen-Bar',x:1700,y:960,w:150,h:76,z:34,act:'meal',lit:1,col:'#c23a2a'},
@@ -3403,8 +3403,8 @@ CITIES.push({weather:'rain',id:'tokio',name:'Tokio',icon:'🗼',blurb:'Tokyo Tow
    PH('fuji','Fuji',2550,1470,300,120,120,'Der schneebedeckte Berg Fuji! Foto 📸'),
    PH('torii','Torii-Tor',2520,960,100,24,56,'Noch ein Torii-Tor! Foto 📸'),
    {k:'mshop',n:'Spielhalle',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
-  veh:[{t:'taxi',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'van',road:'hwy66',f:.75},{t:'moto',road:'nring',f:.4},{t:'taxi',road:'main2',f:.5}],
-  traffic:[{t:'taxi',n:3,spd:96},{t:'van',n:2,spd:88},{t:'bus',n:2,spd:78},{t:'moto',n:1,spd:100}],
+  veh:[{t:'taxi',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'van',road:'hwy66',f:.75},{t:'auto',road:'nring',f:.4},{t:'taxi',road:'main2',f:.5}],
+  traffic:[{t:'taxi',n:3,spd:96},{t:'van',n:2,spd:88},{t:'bus',n:2,spd:78},{t:'auto',n:1,spd:100}],
   ponds:[{x:1750,y:2080,rx:150,ry:70}]})
 });
 
@@ -3419,7 +3419,7 @@ CITIES.push({weather:'dust',id:'peking',name:'Peking',icon:'🐼',blurb:'Verbote
  stands:[{n:'Jiaozi',e:'🥟',c:'#e0b060',gain:50,turbo:0,msg:'Dampfend gefüllt!'},{n:'Pekingente',e:'🦆',c:'#a0502a',gain:45,turbo:0,msg:'Knusprig und saftig!'},{n:'Nudelsuppe',e:'🍜',c:'#c0502a',gain:40,turbo:4,msg:'Lang und lecker!'},{n:'Tanghulu',e:'🍡',c:'#d62828',gain:25,turbo:10,msg:'Kandierte Früchte am Stiel!'},{n:'Jasmintee',e:'🍵',c:'#8aaa4a',gain:30,turbo:8,msg:'Duftet nach Blüten!'},{n:'Mondkuchen',e:'🥮',c:'#c9953a',gain:35,turbo:6,msg:'Süße Füllung!'}],
  names:['Wei','Mei','Li','Jun','Xiao','Chen','Lan','Bao','Ling','Hao','Yan','Tian'],
  build:mkWorld({pal:'peking',edge:'bamboo',trees:{n:170,kinds:['bamboo','bamboo','conifer','bare','sakura'],r:[10,15]},
-  bonus:['taxi','van','moto','bus'],
+  bonus:['taxi','van','bus','auto'],
   lands:[
    PH('cgate','Tor der Verbotenen Stadt',420,1130,200,60,60,'Das Tor der Verbotenen Stadt! Foto 📸'),
    {k:'mshop',n:'Teehaus',x:1700,y:960,w:150,h:76,z:34,act:'meal',lit:1,col:'#c23a2a'},
@@ -3428,8 +3428,8 @@ CITIES.push({weather:'dust',id:'peking',name:'Peking',icon:'🐼',blurb:'Verbote
    PH('pagoda','Pagode',2550,1470,120,120,120,'Eine Pagode mit goldenen Dächern! Foto 📸',{wall:'#b5302a',roof:'#e8b830'}),
    PH('torii','Paifang-Tor',2520,960,100,24,56,'Ein rotes Ehrentor! Foto 📸'),
    {k:'mshop',n:'Laternenladen',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
-  veh:[{t:'taxi',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'van',road:'hwy66',f:.75},{t:'moto',road:'nring',f:.4},{t:'taxi',road:'main2',f:.5}],
-  traffic:[{t:'taxi',n:3,spd:94},{t:'van',n:2,spd:86},{t:'bus',n:2,spd:78},{t:'moto',n:1,spd:100}],
+  veh:[{t:'taxi',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'van',road:'hwy66',f:.75},{t:'auto',road:'nring',f:.4},{t:'taxi',road:'main2',f:.5}],
+  traffic:[{t:'taxi',n:3,spd:94},{t:'van',n:2,spd:86},{t:'bus',n:2,spd:78},{t:'auto',n:1,spd:100}],
   ponds:[{x:1750,y:2080,rx:150,ry:70}]})
 });
 
@@ -3444,7 +3444,7 @@ CITIES.push({weather:'sand',id:'dubai',name:'Dubai',icon:'🏙️',blurb:'Wolken
  stands:[{n:'Datteln',e:'🌴',c:'#7a4a22',gain:40,turbo:4,msg:'Süß wie Honig!'},{n:'Falafel',e:'🧆',c:'#8a6a2a',gain:45,turbo:0,msg:'Knusprig und würzig!'},{n:'Shawarma',e:'🌯',c:'#c9953a',gain:50,turbo:0,msg:'Saftig gerollt!'},{n:'Baklava',e:'🍯',c:'#e0a020',gain:30,turbo:8,msg:'Blättrig und süß!'},{n:'Kardamom-Kaffee',e:'☕',c:'#6a4a2a',gain:25,turbo:10,msg:'Heiß und aromatisch!'},{n:'Mango-Saft',e:'🥭',c:'#f08a2a',gain:35,turbo:6,msg:'Eiskalt und fruchtig!'}],
  names:['Omar','Layla','Zayed','Amira','Khalid','Noor','Yusuf','Sara','Rashid','Mariam','Hamza','Dana'],
  build:mkWorld({pal:'dubai',edge:'cactus',trees:{n:130,kinds:['palm','palm','scrub','scrub','pear'],r:[10,15]},
-  bonus:['jeep','sport','limo','quad'],
+  bonus:['jeep','caddy','limo','quad'],
   lands:[
    PH('dframe','Dubai Frame',420,1130,180,40,110,'Der goldene Dubai Frame! Foto 📸'),
    {k:'mshop',n:'Café',x:1700,y:960,w:150,h:76,z:34,act:'meal',lit:1,col:'#c23a2a'},
@@ -3453,8 +3453,8 @@ CITIES.push({weather:'sand',id:'dubai',name:'Dubai',icon:'🏙️',blurb:'Wolken
    {k:'dune',n:'Düne',x:2550,y:1470,w:380,h:150,z:0},
    PH('burj','Hochhaus',2520,960,60,50,150,'Ein Wolkenkratzer funkelt! Foto 📸',{lit:1}),
    {k:'mshop',n:'Souk',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
-  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'limo',road:'hwy66',f:.75},{t:'sport',road:'nring',f:.4},{t:'jeep',road:'main2',f:.5}],
-  traffic:[{t:'jeep',n:3,spd:98},{t:'sport',n:2,spd:104},{t:'limo',n:1,spd:90},{t:'bus',n:2,spd:76}],
+  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'limo',road:'hwy66',f:.75},{t:'caddy',road:'nring',f:.4},{t:'jeep',road:'main2',f:.5}],
+  traffic:[{t:'jeep',n:3,spd:98},{t:'caddy',n:2,spd:104},{t:'limo',n:1,spd:90},{t:'bus',n:2,spd:76}],
   ponds:[{x:1750,y:2080,rx:150,ry:70}]})
 });
 
@@ -3479,7 +3479,7 @@ CITIES.push({weather:'sand',id:'aegypten',name:'Ägypten',icon:'🔺',blurb:'Pyr
    PH('obelisk','Obelisk',2520,960,50,50,114,'Ein Obelisk glitzert im Sand! Foto 📸'),
    {k:'oasis',n:'Oase',x:1050,y:1000,w:170,h:110,z:0},{k:'opalms',n:'',x:1050,y:1000,w:170,h:110,z:30},
    {k:'mshop',n:'Basar',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
-  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'pickup',road:'hwy66',f:.75},{t:'deer',road:'nring',f:.4},{t:'quad',road:'main2',f:.5}],
+  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'pickup',road:'hwy66',f:.75},{t:'jeep',road:'nring',f:.4},{t:'quad',road:'main2',f:.5}],
   traffic:[{t:'jeep',n:2,spd:92},{t:'pickup',n:3,spd:94},{t:'quad',n:1,spd:84},{t:'bus',n:1,spd:70}],
   ponds:[{x:1750,y:2080,rx:200,ry:90}]})
 });
@@ -3505,7 +3505,7 @@ CITIES.push({weather:'thunder',id:'namibia',name:'Safari Namibia',icon:'🦒',bl
    {k:'oasis',n:'Wasserstelle',x:2520,y:960,w:170,h:110,z:0},
    {k:'oasis',n:'Wasserstelle',x:1050,y:1000,w:170,h:110,z:0},
    {k:'mshop',n:'Buschladen',x:700,y:1500,w:130,h:84,z:32,cr:'small',col:'#2a7a9a'}],
-  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'pickup',road:'hwy66',f:.75},{t:'deer',road:'nring',f:.4},{t:'quad',road:'main2',f:.5}],
+  veh:[{t:'jeep',road:'hwy66',f:.3},{t:'bus',road:'main1',f:.6},{t:'pickup',road:'hwy66',f:.75},{t:'jeep',road:'nring',f:.4},{t:'quad',road:'main2',f:.5}],
   traffic:[{t:'jeep',n:3,spd:92},{t:'pickup',n:2,spd:90},{t:'quad',n:1,spd:84}],
   ponds:[{x:1750,y:2080,rx:180,ry:80}]})
 });
@@ -3531,12 +3531,17 @@ CITIES.push({weather:'blizzard',id:'antarktis',name:'Antarktis',icon:'🐧',blur
    PH('astation','Funkstation',2520,960,160,80,40,'Die Funkstation mit Antenne! Foto 📸',{lit:1}),
    {k:'igloo',n:'Iglu',x:700,y:1500,w:56,h:56,cr:'small'},{k:'igloo',n:'Iglu',x:1050,y:1000,w:56,h:56,cr:'small'},
    {k:'rink',n:'Eisfeld',x:3000,y:2100,w:220,h:130,act:'skate',msg:'Eislaufen auf dem Eisfeld! ⛸️'}],
-  veh:[{t:'pflug',road:'hwy66',f:.3},{t:'van',road:'main1',f:.6},{t:'moto',road:'nring',f:.4},{t:'pflug',road:'main2',f:.5}],
+  veh:[{t:'pflug',road:'hwy66',f:.3},{t:'van',road:'main1',f:.6},{t:'auto',road:'nring',f:.4},{t:'pflug',road:'main2',f:.5}],
   traffic:[{t:'pflug',n:2,spd:78},{t:'van',n:2,spd:82},{t:'moto',n:1,spd:96}],
   ponds:[{x:1750,y:2080,rx:200,ry:90}],decor:{snowmen:10,benches:0}})
 });
 /* Nordpol bleibt das Finale: ans Ende schieben */
 CITIES.push(CITIES.splice(CITIES.findIndex(c=>c.id==='nordpol'),1)[0]);
+
+/* Parkplatz am Markt: Schlitten immer, dazu zwei Fahrzeuge, die zum Land passen */
+const LOT={zenting:['tractor','van'],berlin:['trabi','taxi'],london:['cab','dd'],paris:['citroen','taxi'],newyork:['taxi','limo'],vegas:['caddy','limo'],texas:['pickup','tractor'],tropen:['buggy','jeep'],australien:['ute','jeep'],amazonas:['jeep','quad'],venedig:[],tokio:['taxi','van'],peking:['taxi','bus'],dubai:['limo','jeep'],aegypten:['jeep','pickup'],namibia:['jeep','pickup'],antarktis:['pflug','moto'],nordpol:['pflug','moto']};
+CITIES.forEach(c=>{c.lot=LOT[c.id]||[];});
+const _vn=CITIES.find(c=>c.id==='venedig');if(_vn)_vn.bonus=[];
 
 /* ===== world.js: Welt aus Stadt-Beschreibung erzeugen ===== */
 const ACT_LABEL={bull:'Bullenreiten 🐂',auction:'Auktion 🔨',priv:'Geschenk übergeben 🎁',station:'Fahrkarte 🎫',airport:'Einchecken 🧳',stadium:'Stadion betreten 🏟️',veg:'Gemüse kaufen 🥕',eat:'Essen 🍴',photo:'Foto 📸',bells:'Glocken 🔔',turbo:'Einkaufen 🛒',slot:'Glücksrad 🎰',ride:'Fahren 🎠',slide:'Rutschen 🛝',pack:'Packen 🎁',feed:'Füttern 🥕',post:'Wunschzettel 💌',meal:'Einkehren 🍽️',bake:'Backen 🍪',home:'Hallo 🎄',talk:'Sprechen 💬',skate:'Eislaufen ⛸️'};
@@ -3548,7 +3553,7 @@ function doorPt(b){return{x:(b.dx!=null?b.dx:b.x+b.w/2),y:b.y+b.h+14};}
 
 function buildWorld(lv){
  const sp=Object.assign({},lv,lv.build()),R=mulberry(lv.seed*977+13),WW=sp.W,WH=sp.H;
- const w={sp,W:WW,H:WH,rects:[],houses:[],trees:[],spots:[],lands:[],roads:[],rivers:[],ponds:sp.ponds||[],rs:[],ws:[],rg:{},wg:{},cg:{},bld:[],lamps:[],decor:[],paths:[],warn:[],market:null,lk:null,zones:sp.zones||[],bridges:[],night:(sp.mood&&sp.mood.dark>.25)||false};
+ const w={sp,W:WW,H:WH,keepVis:[],rects:[],houses:[],trees:[],spots:[],lands:[],roads:[],rivers:[],ponds:sp.ponds||[],rs:[],ws:[],rg:{},wg:{},cg:{},bld:[],lamps:[],decor:[],paths:[],warn:[],market:null,lk:null,zones:sp.zones||[],bridges:[],night:(sp.mood&&sp.mood.dark>.25)||false};
  // Autobahn (am Stadtrand, schneller Rand-Zugang)
  {const hp=sp.hwPts||[[430,200],[WW-200,200],[WW-200,WH-200],[430,WH-200]];sp.roads=(sp.roads||[]).concat([{id:'hw',w:46,k:'hw',nohouse:true,traffic:true,main:false,pts:hp}]);}
  // Straßen
@@ -3585,6 +3590,7 @@ function buildWorld(lv){
   {far:1,k:'airport',n:'Flughafen',x:WW*.74,y:WH*.26,w:380,h:156,z:60,act:'airport',cr:'small',fit:1,lit:1},
   {far:1,k:'stadium',n:'Santa-Stadion',x:WW*.24,y:WH*.74,w:290,h:200,z:50,act:'stadium',cr:'small',fit:1,lit:1},
   {far:1,k:'veg',n:'Wochenmarkt',x:WW*.3,y:WH*.3,w:230,h:78,z:34,act:'veg',cr:'none',fit:1}].filter(L=>!(sp.noStd||[]).includes(L.k)));
+ const bandFree=(t,L)=>{if(w.keepVis.some(k=>rectsOverlap(t,k,0)))return false;const ez=Math.max(L.z||0,L.R?L.R*2+20:0);if(ez<45||['lot','rink','oasis','dune','ranch','rodeo','opalms','fire','rgate','lk'].includes(L.k))return true;const v=vis(ez),k={x:t.x-10,y:t.y+t.h,w:t.w+20+Math.abs(SX)*v,h:Math.min(110,v*.9+14)};return !w.rects.some(o=>rectsOverlap(k,o,0));};
  // Wahrzeichen
  for(const L of sp.lands){
   const b={x:L.x-L.w/2,y:L.y-L.h/2,w:L.w,h:L.h,z:L.z||40,paint:L.k,name:L.n,act:L.act||null,msg:L.msg||null,cd:0,lit:w.night||L.lit,seed:Math.floor(R()*9999),dyn:!!L.dyn,rr:L.rr,R:L.R,sc:L.sc,col:L.col,pair:L.pair,span:L.span,dir:L.dir,wings:L.wings,gold:L.gold,glass:L.glass,pod:L.pod,n:L.nn,water:L.water,jet:L.jet,photo:L.photo,pairY:L.pairY,style:L.style,fit:L.fit,ground:L.ground,pal:L.pal,dx:null,solid:L.solid!==false};
@@ -3593,7 +3599,7 @@ function buildWorld(lv){
   if(b.paint==='block'||b.paint==='neon'){const pp=PAL[L.pal||'nytall'];b.st=L.st||{wall:L.wall||pp.walls[0],roofc:pp.roofs[0],glass:pp.glass,door:'#222',tank:L.tank};}
   if(b.paint==='dome')b.st=L.st||{wall:'#e4dcc4',dome:'#4f9a84'};
   if(b.paint==='neon'){b.name=L.nm||'CASINO';}
-  if(L.fit){let found=null;const rm=L.k==='bus'?1:3;outer:for(let rad=0;rad<=(L.far?1000:420);rad+=10){const n=rad?14:1;for(let i=0;i<n;i++){const a=i/n*6.283+rad*.3,t={x:L.x+Math.cos(a)*rad-b.w/2,y:L.y+Math.sin(a)*rad-b.h/2,w:b.w,h:b.h};if(okRect(t,rm,4)){found=t;break outer;}}}
+  if(L.fit){let found=null;const rm=L.k==='bus'?1:3;outer:for(let rad=0;rad<=(L.far?1000:420);rad+=10){const n=rad?14:1;for(let i=0;i<n;i++){const a=i/n*6.283+rad*.3,t={x:L.x+Math.cos(a)*rad-b.w/2,y:L.y+Math.sin(a)*rad-b.h/2,w:b.w,h:b.h};if(okRect(t,rm,4)&&bandFree(t,L)){found=t;break outer;}}}
    if(found){b.x=found.x;b.y=found.y;}else w.warn.push(L.n+': kein freier Platz');}
   b.dx=b.x+b.w/2;b.door=doorPt(b);
   if(L.cr==='gate'){const pw=b.w*.26;b.cr=[{x:b.x,y:b.y,w:pw,h:b.h},{x:b.x+b.w-pw,y:b.y,w:pw,h:b.h}];}
@@ -3611,6 +3617,7 @@ function buildWorld(lv){
   b.wide=Math.max(b.w,b.h);
   if(L.k==='station')w.keepBand={x:0,y:b.y+94,w:WW,h:40};
   if(L.k!=='house'&&L.k!=='block'&&L.k!=='neon'&&L.k!=='stable'&&L.k!=='post'&&L.k!=='inn'){b.S=Math.max(.9,Math.min(1.6,420/Math.max(b.w+80,b.h+(b.z||60)+80)*1.6));}
+  {const ez=Math.max(b.z||0,b.R?b.R*2+20:0);if(ez>=45&&!['lot','rink','oasis','dune','ranch','rodeo','opalms','fire','rgate','lk'].includes(L.k)){const v=vis(ez);w.keepVis.push({x:b.x-10,y:b.y+b.h,w:b.w+20+Math.abs(SX)*v,h:Math.min(110,v*.9+14)});}}
   w.rects.push(b);w.lands.push(b);w.bld.push(b);if(b.act)w.spots.push(b);
  }
  // Häuser entlang der Straßen
@@ -3629,6 +3636,7 @@ function buildWorld(lv){
      const off=r.w/2+(H.gap||12)+ext+ex,cx=s.x+s.nx*side*off+(R()-.5)*10,cy=s.y+s.ny*side*off+(R()-.5)*10;
      const b={x:cx-hw/2,y:cy-hh/2,w:hw,h:hh};
      if(!okRect(b,H.rm||6,10,H.om||10))continue;
+     if(w.keepVis.some(k=>rectsOverlap(b,k,0)))continue;
      const z=Math.floor(P.zr[0]+R()*(P.zr[1]-P.zr[0])),col=P.walls[Math.floor(R()*P.walls.length)],rc=P.roofs[Math.floor(R()*P.roofs.length)];
      const st=Object.assign({},P,{wall:col,roofc:rc});
      Object.assign(b,{paint:'house',st,z,roofc:rc,rr:P.roofK==='gable'?Math.min(24,hw*.34):P.roofK==='mansard'?14:16,chim:R()<.6,lights:R()<(H.lights==null?.55:H.lights),tree:R()<(H.tree==null?.25:H.tree),seed:Math.floor(R()*9999),lit:w.night||R()<.15,kind:'house',cd:0,S:1.6});
@@ -4124,7 +4132,7 @@ function startGame(idx){
  Tg.forEach(h=>{h.target=true;h.done=false;});
  P={x:sx,y:sy,vx:0,vy:0,ang:0,veh:'foot',r:VEH.foot.r,stun:0,hist:[],hT:0,bump:0,z:0,fly:false,hp:100,wet:0,smk:0};
  const vehicles=[];
- if(W.park){const b=W.park;['sled','deer','truck'].forEach((t,i)=>vehicles.push({type:t,x:b.x+(t==='truck'?b.w*.5:b.w*.45),y:b.y+4+(i+.5)*(b.h-8)/3,ang:0,lot:true}));}
+ if(W.park){const b=W.park;['sled'].concat(sp.lot||[]).slice(0,3).forEach((t,i)=>vehicles.push({type:t,x:b.x+b.w*.45,y:b.y+4+(i+.5)*(b.h-8)/3,ang:0,lot:true}));}
  for(const v of sp.vehicles){
   if(v.near){const b=W.lands.find(l=>l.paint===v.near);if(b){const c=nearestRoadPt(b.x+b.w/2,b.y+b.h/2);vehicles.push({type:v.t,x:c.x,y:c.y,ang:1.57});}continue;}
   const p=roadByIdAt(v.road,v.f);vehicles.push({type:v.t,x:p.x,y:p.y,ang:p.ang,col:v.col});
@@ -6668,8 +6676,10 @@ function trainInit(){
  const st=(W.bld||[]).concat(W.lands||[]).find(b=>b.act==='station'||b.paint==='station');
  const sx=st?st.x+st.w/2:W.W/2,ty=st?Math.round(st.y+106):Math.round(W.H*.6);
  const T=G.train={ty,sx,x:0,dir:1,v:0,state:'idle',next:7,dw:0,cx:[],py:P.y,ch:0,bell:0,msg:0,hit:0,rider:false,x0:40,x1:W.W-40,warned:false,ann:0};
- let a=sx;while(a>60&&!solidWater(a,ty))a-=20;T.x0=Math.max(40,a+(a>60?30:0));
- let b=sx;while(b<W.W-60&&!solidWater(b,ty))b+=20;T.x1=Math.min(W.W-40,b-(b<W.W-60?30:0));
+ const wet=(x,y)=>{if(solidWater(x,y))return true;for(const q of(W.ponds||[]))if(((x-q.x)/(q.rx+16))**2+((y-q.y)/(q.ry+16))**2<1)return true;for(const m of gridGet(W.wg,x,y,1))if(Math.hypot(m.x-x,m.y-y)<m.r+8&&W.roadDist(x,y)>=4)return true;return false;};
+ const wr=x=>wet(x,ty)||wet(x,ty-14)||wet(x,ty+14);
+ let a=sx;while(a>60&&!wr(a))a-=10;T.x0=Math.max(40,a+(a>60?36:0));
+ let b=sx;while(b<W.W-60&&!wr(b))b+=10;T.x1=Math.min(W.W-40,b-(b<W.W-60?36:0));
  const all=trainCross(ty).filter(c=>c.x>T.x0+60&&c.x<T.x1-60).sort((p,q)=>Math.abs(p.x-sx)-Math.abs(q.x-sx));
  let nb=0;for(const c of all){if(Math.abs(c.x-sx)>=TRL/2+450&&nb<2){c.bar=true;nb++;}else c.bridge=true;}
  T.cx=all;
@@ -6780,10 +6790,11 @@ function trainItems(v,tm){
    if(c.closed){ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(px,py-8);ctx.lineTo(px+s*c.hw*2,py-8);ctx.stroke();ctx.strokeStyle='#d62828';ctx.setLineDash([6,6]);ctx.stroke();ctx.setLineDash([]);}
    else{ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(px,py-8);ctx.lineTo(px,py-30);ctx.stroke();ctx.strokeStyle='#d62828';ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);}
   });}
+ addItem(ty+9,()=>{for(const [px,sd] of [[T.x0,-1],[T.x1,1]]){if(px>45&&px<W.W-45){ctx.fillStyle='#4a4650';ctx.fillRect(sd<0?px-16:px,ty-17,16,32);ctx.fillStyle='#2a2830';ctx.fillRect(sd<0?px-9:px,ty-14,9,26);ctx.fillStyle='#6a6670';ctx.fillRect(sd<0?px-16:px,ty-17,16,3);}}});
  if(T.state!=='idle')addItem(ty+8,()=>{
   ctx.save();
-  if(zones.length){ctx.beginPath();ctx.rect(T.x0-9999,ty-9999,T.x1-T.x0+19999,19999);for(const c of T.cx)if(c.bridge)ctx.rect(c.x-c.hw-4,ty-34,c.hw*2+8,68);ctx.clip('evenodd');}
-  const d=T.dir;ctx.translate(T.x,ty);ctx.scale(d,1);
+  {ctx.beginPath();ctx.rect(T.x0,ty-9999,T.x1-T.x0,19999);for(const c of T.cx)if(c.bridge)ctx.rect(c.x-c.hw-4,ty-34,c.hw*2+8,68);ctx.clip('evenodd');}
+  const d=T.dir;ctx.translate(T.x,ty-7);ctx.scale(d,1);
   const cols=['#2f8f4e','#c42222','#2f8f4e'];
   for(let i=0;i<3;i++){const x=-70-i*60;ctx.fillStyle='rgba(20,30,50,.22)';ctx.fillRect(x-28,-8,56,22);ctx.fillStyle=cols[i];ctx.fillRect(x-28,-14,56,24);ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(x-28,-14,56,5);ctx.fillStyle='#ffd54a';ctx.fillRect(x-28,-4,56,2.4);
    ctx.fillStyle=['#ff5a5a','#5ab0ff','#ffd54a'][i];ctx.fillRect(x-14,-22,12,10);ctx.fillStyle='#fff';ctx.fillRect(x-9,-22,2,10);ctx.fillStyle=['#5ab0ff','#ffd54a','#ff5a5a'][i];ctx.fillRect(x+4,-20,10,8);
@@ -7296,13 +7307,26 @@ function genHazards(){
  while(hz.filter(h=>h.k==='drift').length<nD&&guard++<400){const p=rp();if(ok(p))hz.push({k:'drift',x:p.x,y:p.y,r:30+R()*18,s:R()*9});}
  guard=0;
  while(hz.filter(h=>h.k==='pipe').length<nP&&guard++<400){const p=rp();if(ok(p))hz.push({k:'pipe',x:p.x,y:p.y,r:26,pr:72,ph:R()*5,cd:0,s:R()*9});}
- G.hz=hz;
+ for(const h of hz){h.life=24+R()*22;h.gap=5+R()*8;h.age=R()*h.life*.7;h.f=1;}
+ G.hz=hz;G.hzGen={rp,ok,R};
 }
-function inPuddle(x,y){for(const h of G.hz)if(h.k==='pipe'&&Math.hypot(h.x-x,h.y-y)<h.pr*.85)return true;return false;}
+function inPuddle(x,y){for(const h of G.hz)if(h.k==='pipe'&&h.f>.6&&Math.hypot(h.x-x,h.y-y)<h.pr*.85)return true;return false;}
 function pipeOn(h,tm){const c=(tm+h.ph)%5.5;return c>2.8?0:(c<.5?-1:1);} // 1 = Fontäne aktiv, -1 = Vorwarnung
+function hazardTick(dt){
+ const gen=G.hzGen;
+ for(const h of G.hz){
+  h.age+=dt;
+  if(h.age<h.life){h.f=Math.max(0,Math.min(1,h.age/1.6,(h.life-h.age)/1.6));}
+  else{h.f=0;
+   if(h.age>h.life+h.gap&&gen){let done=false;for(let i=0;i<40&&!done;i++){const p=gen.rp();if(gen.ok(p)){h.x=p.x;h.y=p.y;h.ph=gen.R()*5;h.cd=0;done=true;}}
+    if(done){h.age=0;h.life=24+gen.R()*22;h.gap=5+gen.R()*8;}else h.age=h.life+h.gap-2;}}
+ }
+}
 function hazardFx(dt){
+ hazardTick(dt);
  if(P.z>6)return;
  for(const h of G.hz){
+  if(h.f<.6)continue;
   const d=Math.hypot(h.x-P.x,h.y-P.y);
   if(h.k==='drift'){
    if(d<h.r+P.r*.4){const m=Math.pow(.18,dt);P.vx*=m;P.vy*=m;if(Math.random()<.5)particles.push({x:P.x+(Math.random()-.5)*14,y:P.y,vx:(Math.random()-.5)*50,vy:-30-Math.random()*40,life:.6,c:'#fff'});if(!h.hint){h.hint=true;toast('🌨 Schneeverwehung! Fahr drumherum oder flieg drüber.',2200);}}
@@ -7314,11 +7338,13 @@ function hazardFx(dt){
 }
 function hazardGround(v,tm){
  for(const h of G.hz){
-  if(h.k!=='pipe'||h.x<v.x0-100||h.x>v.x1+100||h.y<v.y0-100||h.y>v.y1+100)continue;
+  if(h.k!=='pipe'||!(h.f>0)||h.x<v.x0-100||h.x>v.x1+100||h.y<v.y0-100||h.y>v.y1+100)continue;
+  ctx.save();ctx.globalAlpha=h.f;
   ctx.fillStyle='rgba(190,222,242,.95)';ctx.beginPath();ctx.ellipse(h.x,h.y+4,h.pr,h.pr*.62,0,0,6.283);ctx.fill();
   ctx.fillStyle='rgba(150,200,236,.85)';ctx.beginPath();ctx.ellipse(h.x,h.y+4,h.pr*.78,h.pr*.46,0,0,6.283);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(h.x-h.pr*.5,h.y+8);ctx.lineTo(h.x-h.pr*.1,h.y-2);ctx.moveTo(h.x+h.pr*.1,h.y+14);ctx.lineTo(h.x+h.pr*.45,h.y+4);ctx.stroke();
   ctx.fillStyle='#6a6f7a';ctx.beginPath();ctx.ellipse(h.x,h.y,11,6,0,0,6.283);ctx.fill();ctx.fillStyle='#3a3e46';ctx.beginPath();ctx.ellipse(h.x,h.y,7,3.5,0,0,6.283);ctx.fill();
+  ctx.restore();
  }
 }
 function drawDrift(h){
@@ -7691,7 +7717,7 @@ function drawWorldItems(v,z,tm){
  for(const l of W.lamps){if(l.x<v.x0-30||l.x>v.x1+30||l.y<v.y0||l.y>v.y1+50)continue;addItem(l.y,()=>drawLamp(l.x,l.y,sp.lamp,night,tm));}
  for(const d of W.decor){if(d.x<v.x0-30||d.x>v.x1+30||d.y<v.y0||d.y>v.y1+50)continue;addItem(d.y,()=>d.k==='snowman'?drawSnowmanDecor(d.x,d.y,d.s,tm):d.k==='bench'?drawBench(d.x,d.y):d.k==='pile'?drawPresentPile(d.x,d.y):drawFurn(d,tm));}
  for(const o of G.vehicles){if(o.x<v.x0-80||o.x>v.x1+80||o.y<v.y0-80||o.y>v.y1+80)continue;addItem(o.y,()=>{drawVehicle(o.type,o.x,o.y,o.ang);if(o.wreck){ctx.fillStyle='rgba(25,25,28,.5)';ctx.beginPath();ctx.ellipse(o.x,o.y-3,16,10,o.ang,0,6.283);ctx.fill();for(let i=0;i<4;i++){const t=((tm*.6+i/4)%1);ctx.fillStyle='rgba(70,70,75,'+(.55*(1-t))+')';ctx.beginPath();ctx.arc(o.x+Math.sin(t*5+i)*4,o.y-8-t*34,4+t*9,0,6.283);ctx.fill();}}else if(o.hp!=null&&o.hp<50&&Math.sin(tm*6)>0){ctx.fillStyle='rgba(90,90,95,.5)';ctx.beginPath();ctx.arc(o.x,o.y-10,5,0,6.283);ctx.fill();}});}
- for(const h of G.hz){if(h.x<v.x0-120||h.x>v.x1+120||h.y<v.y0-80||h.y>v.y1+120)continue;addItem(h.y+(h.k==='drift'?0:2),h.k==='drift'?()=>drawDrift(h):()=>drawPipe(h,G.t));}
+ for(const h of G.hz){if(!(h.f>0))continue;if(h.x<v.x0-120||h.x>v.x1+120||h.y<v.y0-80||h.y>v.y1+120)continue;addItem(h.y+(h.k==='drift'?0:2),h.k==='drift'?()=>drawDrift(h):()=>{ctx.save();ctx.globalAlpha*=h.f;drawPipe(h,G.t);ctx.restore();});}
  for(const c of G.cops)addItem(c.y,()=>drawVehicle('polizei',c.x,c.y,c.ang,{}));
 trainItems(v,tm);boatItems(v,tm);
  for(const c of G.traffic){if(c.x<v.x0-90||c.x>v.x1+90||c.y<v.y0-90||c.y>v.y1+90)continue;addItem(c.y,()=>drawVehicle(c.type,c.x,c.y,c.ang,{col:c.col}));}
@@ -7845,7 +7871,7 @@ function makeMini(){
 function drawMini(tm){
  const s=mm.width/W.W;mx.clearRect(0,0,mm.width,mm.height);mx.drawImage(W.mmBase,0,0);
  for(const h of W.houses)if(h.target&&!h.done){const pul=3.4+Math.sin(tm*4)*1.1;mx.fillStyle='#ffb703';mx.beginPath();mx.arc(h.door.x*s,h.door.y*s,pul+1.4,0,6.283);mx.fill();mx.fillStyle='#fff3b0';mx.beginPath();mx.arc(h.door.x*s,h.door.y*s,pul-1,0,6.283);mx.fill();}
- for(const h of G.hz){mx.fillStyle=h.k==='drift'?'#ffffff':'#3d9be0';mx.strokeStyle='#7d95b4';mx.lineWidth=1;mx.beginPath();mx.arc(h.x*s,h.y*s,2.6,0,6.283);mx.fill();mx.stroke();}
+ for(const h of G.hz){if(!(h.f>.3))continue;mx.fillStyle=h.k==='drift'?'#ffffff':'#3d9be0';mx.strokeStyle='#7d95b4';mx.lineWidth=1;mx.beginPath();mx.arc(h.x*s,h.y*s,2.6,0,6.283);mx.fill();mx.stroke();}
  for(const p of G.pick){mx.fillStyle='#2fae5a';mx.fillRect(p.x*s-1.5,p.y*s-1.5,3,3);}
  mx.save();mx.translate(P.x*s,P.y*s);mx.rotate(P.ang);mx.fillStyle='#d62828';mx.strokeStyle='#fff';mx.lineWidth=1.6;mx.beginPath();mx.moveTo(7,0);mx.lineTo(-5,-5);mx.lineTo(-2,0);mx.lineTo(-5,5);mx.closePath();mx.fill();mx.stroke();mx.restore();
 }
